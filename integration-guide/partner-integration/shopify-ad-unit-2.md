@@ -173,6 +173,9 @@ interface FalconOffersProps {
   identity?: Identity; // Optional. Hashes you computed — see below
   environment?: 'production' | 'staging'; // Which Falcon API to call; default 'production'
   deny?: DeniableField[]; // Shopper fields Falcon must not collect — see below
+  hasPreview?: boolean; // Optional, full build only. Thank-you page shows the offers your preview call stored — see below
+  sessionId?: string; // Optional, full build only. The session id your preview call sent; default is the checkout token
+  promote?: number; // Optional, full build only. 1-based position of the offer to show first — see below
   onEvent?: (event: FalconEvent) => void; // Optional, for your analytics — see §7
   onError?: (error: FalconError) => void; // Optional, for your logging — see §7
 }
@@ -183,7 +186,7 @@ interface Identity {
 }
 ```
 
-Two required props, five optional. That is the entire API.
+Two required props, eight optional. That is the entire API.
 
 The shipped files carry no TypeScript types. Copy the interface above into your own code, and copy the event and error types from [§7](#7-events-and-errors).
 
@@ -409,6 +412,24 @@ What denying costs you, so the choice is an informed one:
 | Denied             | Not passed        | Nothing. The shopper is anonymous to Falcon.                                                                         |
 
 An unknown name is ignored rather than rejected, so a typo cannot break your checkout. Falcon can also narrow collection from its side, and the two run together: a field travels only when both allow it.
+
+### Showing offers you previewed earlier
+
+If you call the Falcon API with `isPreview` to show offers before the purchase, pass `hasPreview` to show those same offers on the thank-you page. Full build only. The full flow is in [Gift with Purchase](./advanced/gift-with-purchase#rendering-with-the-shopify-partner-sdk).
+
+```tsx
+<FalconOffers
+  publicKey={FALCON_PUBLIC_KEY}
+  placementId={FALCON_PLACEMENT_ID}
+  hasPreview
+  promote={reservedPosition}
+/>
+```
+
+- By default the unit sends the Shopify checkout token as the session id. If your preview call used another id, pass it as `sessionId`.
+- `promote` is the 1-based position of an offer in the `offers` of the `isPreview` response. That offer shows first and the others keep their order.
+- If no stored offers are found, the unit renders nothing and reports `no_offers`.
+- The order-status page ignores all three props.
 
 ## 6. Entry files
 
