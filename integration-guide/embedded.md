@@ -246,7 +246,7 @@ interface FalconAdsAttributes {
   paymenttype?: string;
   /** First 6 digits of credit card (BIN) */
   ccbin?: string;
-  /** Customer phone, hashed (SHA-256, lowercase) on your end. Pass this or `mobile`, not both */
+  /** Customer phone in E.164 format (e.g. `+15550001234`), hashed (SHA-256, lowercase hex) on your end. Pass this or `mobile`, not both */
   hashedPhone?: string;
   /** Customer mobile phone number, plain text. Hashed in the browser the same way as `email` */
   mobile?: string;

@@ -82,13 +82,14 @@ so you can reuse the values you already send at offer time.
 - `email` (string): Consumer email, plain text. Preferred — gives the best match.
 - `phone` (string): Consumer phone, plain text (10–15 digits).
 - `hashedEmail` (string): SHA-256 hash of the email (trim → lowercase → hash). Use when you cannot send plaintext.
-- `hashedPhone` (string): SHA-256 hash of the phone, hashed the same way as `hashedEmail`.
+- `hashedPhone` (string): SHA-256 hash of the phone in E.164 format, a leading `+` and digits only (`+1 (555) 000-1234` → `+15550001234`).
 - `notes` (string): Optional. Free-text context for the request, e.g. a ticket or case reference.
 
 > **Email / phone hashing:** Send plaintext `email` when you can — it gives the
 > best match. If privacy or compliance requirements mean you can't, hash the
-> value yourself using SHA-256 (trim → lowercase → hash) and send it via
-> `hashedEmail` / `hashedPhone`.
+> value yourself using SHA-256 and send it via `hashedEmail` / `hashedPhone`.
+> Normalize before hashing: for email, trim → lowercase → hash; for phone,
+> convert to E.164 (`+15550001234`) → hash.
 >
 > Example: `shopper@example.com` → SHA-256 → `a1b2c3d4e5f6...` (64-character hex string).
 

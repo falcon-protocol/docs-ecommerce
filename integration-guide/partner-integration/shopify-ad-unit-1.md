@@ -176,7 +176,7 @@ interface FeatureManagementUserContext {
   screenHeight?: number; // Screen height in pixels
 }
 
-// *Hashed = trim → toLowerCase → SHA-256
+// *Hashed = trim → toLowerCase → SHA-256; phone: E.164 (`+15550001234`) → SHA-256
 ```
 
 > **Privacy note:** We do not store any of this data. It is used exclusively at runtime for feature management and A/B testing.

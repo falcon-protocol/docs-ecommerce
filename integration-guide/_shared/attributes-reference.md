@@ -15,7 +15,7 @@ Pass user and order data via `attributes` for revenue attribution, offer targeti
 | `language` | Optional | Customer language | ISO 639-1 (e.g. `"en"`, `"fr"`) |
 | `firstname` | Recommended | Customer first name | String |
 | `lastname` | Recommended | Customer last name | String |
-| `hashedPhone` | Optional | Customer phone, hashed on your end before it's passed in | SHA-256 hex, lowercase, 64 characters |
+| `hashedPhone` | Optional | Customer phone in E.164 format (`+15550001234`), hashed on your end before it's passed in | SHA-256 hex, lowercase, 64 characters |
 | `mobile` | Optional | Customer phone, plain text. Hashed in the browser the same way as `email` | String |
 | `age` | Optional | Customer age | Numeric string |
 | `gender` | Optional | Customer gender | String |
@@ -31,6 +31,6 @@ Pass user and order data via `attributes` for revenue attribution, offer targeti
 
 \* Pass either `hashedEmail` or `email`, not both. If both are present, `hashedEmail` takes priority. Without one of them (or `orderId`), the SDK still loads and displays offers, but there's nothing to match the impression back to the order, so attribution won't work — this isn't enforced as a hard error, so it's easy to miss during testing.
 
-**Hashed fields:** `hashedEmail` and `hashedPhone` use `trim → lowercase → SHA-256`. Uppercase hex or un-trimmed input will not validate and gets silently dropped rather than erroring, so double check the format before sending.
+**Hashed fields:** `hashedEmail` uses `trim → lowercase → SHA-256`. `hashedPhone` uses `E.164 (a leading + and digits only) → SHA-256`, so `+1 (555) 000-1234` hashes as `+15550001234`. Uppercase hex or un-trimmed input will not validate and gets silently dropped rather than erroring, so double check the format before sending.
 
 **Not attributes:** IP address and User-Agent are read automatically from the browser request. State and city are resolved server-side from the visitor's IP, there's no attribute for either. `country` above is only needed if you want to override what's detected (for example, billing country differs from shipping country).

@@ -45,7 +45,7 @@ For the order-status extension use `./src/OrderStatusBlock.tsx` and `@shopify/ui
 
 **Session id.** `<shopId>-<orderId>`, numeric ids. The same string goes to the offers request and to `userContext.sessionId`.
 
-**Hashed identifiers.** Email, phone and customer id are sent as SHA-256: **trim → lowercase → hash → 64 lowercase hex characters**. The extension sandbox has no `crypto.subtle`; use `js-sha256`.
+**Hashed identifiers.** Email, phone and customer id are sent as SHA-256, 64 lowercase hex characters. Email and customer id: **trim → lowercase → hash**. Phone: **E.164 (a leading `+` and digits only) → hash**, so `+1 (555) 000-1234` hashes as `+15550001234`. The extension sandbox has no `crypto.subtle`; use `js-sha256`.
 
 ```ts
 // falcon/identity.ts
@@ -63,6 +63,12 @@ export function sessionIdFor(shopId: string, orderId: string): string {
 export function hashIdentifier(value?: string): string | undefined {
   const normalized = value?.trim().toLowerCase();
   return normalized ? sha256(normalized) : undefined;
+}
+
+/** E.164: a leading `+` and digits, nothing else. `+1 (555) 000-1234` → `+15550001234`. */
+export function normalizePhone(phone?: string | null): string | undefined {
+  const digits = phone?.replace(/\D/g, '');
+  return digits ? `+${digits}` : undefined;
 }
 ```
 
@@ -270,7 +276,7 @@ import {
   useStorage,
 } from '@shopify/ui-extensions/checkout/preact';
 
-import { hashIdentifier, numericId, sessionIdFor } from '../falcon/identity';
+import { hashIdentifier, normalizePhone, numericId, sessionIdFor } from '../falcon/identity';
 import {
   FALCON_API_BASE,
   fetchOffers,
@@ -312,7 +318,7 @@ function readPayload(orderId: string, shopId: string): ShopperPayload {
     shopId,
     email,
     hashedEmail: hashIdentifier(email),
-    hashedPhone: hashIdentifier(phone),
+    hashedPhone: hashIdentifier(normalizePhone(phone)),
     hashedCustomerShopifyId: hashIdentifier(numericId(customer?.id)),
     firstName: customer?.firstName ?? billing?.firstName ?? shipping?.firstName,
     lastName: customer?.lastName ?? billing?.lastName ?? shipping?.lastName,

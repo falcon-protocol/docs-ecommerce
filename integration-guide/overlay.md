@@ -309,7 +309,8 @@ interface CustomAttributes {
   // Used for card-based offer targeting.
   ccbin?: string;
 
-  // Customer phone, hashed (SHA-256, lowercase) on your end.
+  // Customer phone in E.164 format (e.g. `+15550001234`),
+  // hashed (SHA-256, lowercase hex) on your end.
   // Pass this or `mobile`, not both.
   hashedPhone?: string;
 
