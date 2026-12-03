@@ -201,7 +201,7 @@ Mount it once per extension, at the top level of what you render. It renders its
 
 ### What Falcon collects
 
-The unit reads the following from Shopify and sends it to Falcon.
+The unit runs in the shopper's browser, inside your Shopify extension, and sends everything from there directly to Falcon. Nothing passes through your servers. For each order it makes a configuration request (`/api/features/evaluate`) and an offers request (`/api/odata`), then a tracking request for each offer the shopper sees or clicks.
 
 **Shopper fields**, sent by default:
 
@@ -227,10 +227,33 @@ The unit reads the following from Shopify and sends it to Falcon.
 | `paymentType`    | Payment type          |
 | Cart line items  | The items in the cart |
 
-**Hashes**, only when you pass them: `hashedEmail` and `hashedPhone` from [`identity`](#identifying-the-shopper). The unit computes no hashes itself.
+**Request details.** Like any web request, each one carries the shopper's IP address and browser user agent. Falcon uses them for location and device targeting.
+
+#### Plain text or hashed
+
+Everything above is sent as plain text. The unit hashes nothing, because Shopify's extension sandbox has no Web Crypto. Falcon hashes the email and phone when they arrive.
+
+If you would rather Falcon never receive the raw email or phone, deny them and pass your own hashes in [`identity`](#identifying-the-shopper). The raw values then never leave the browser, and Falcon still recognises returning shoppers from the hashes.
+
+#### What Falcon keeps and how it is used
+
+When an order carries an email or an email hash, Falcon keeps a record of that shopper with details from the order, such as the email, name and address. On the shopper record the email is stored only in encrypted form (AES-256-GCM), and Falcon finds a returning shopper by keyed hashes of it rather than by the address itself. The saved record of each request leaves the raw email out.
+
+Falcon uses the shopper record to:
+
+- recognise the same shopper on a later order, so frequency limits apply to the shopper rather than to each order;
+- apply advertisers' [suppression lists](/advertisers/suppression-lists/overview), which stop an advertiser's campaigns from showing to its existing customers.
+
+Shoppers in the EU and UK are handled differently. Falcon removes their identifying fields (email, phone, customer id, name, address, postal codes and any hashes) as soon as the request arrives, before anything is processed or stored, so no shopper record is kept for them.
+
+#### Turning it off
+
+- **Send no identifiers.** Deny `email`, `phoneNumber` and `customerId`, and pass no hashes. Falcon can then no longer link an order to a shopper, and treats every order as a new shopper.
+- **Send no shopper fields at all.** Pass `allow={[]}`; see [Allowlisting shopper fields](./advanced/shopify-ad-unit-2-advanced#defaults-and-the-empty-array). Order details are still sent.
+- **Remove shoppers already on record.** Submit a deletion request through the [DSAR API](/integration-guide/dsar-api).
 
 <!-- markdownlint-disable-next-line MD033 -->
-<small>To keep a shopper field from being sent, see [Denying shopper fields](#denying-shopper-fields). Order details cannot be denied.</small>
+<small>For how `deny` works field by field, see [Denying shopper fields](#denying-shopper-fields). Order details cannot be denied.</small>
 
 ### Identifying the shopper
 
