@@ -199,6 +199,39 @@ The public key and the placement id are scoped to one environment and are never 
 
 Mount it once per extension, at the top level of what you render. It renders its own `<s-query-container>`, so do not add one around it. When there is nothing to show it renders nothing; [§7](#7-events-and-errors) lists every case.
 
+### What Falcon collects
+
+The unit reads the following from Shopify and sends it to Falcon.
+
+**Shopper fields**, sent by default:
+
+| Field                                       | What it is                 |
+| ------------------------------------------- | -------------------------- |
+| `email`                                     | Shopper email              |
+| `phoneNumber`                               | Shopper phone              |
+| `customerId`                                | Shopify customer id        |
+| `firstName`, `lastName`                     | Shopper name               |
+| `billingAddress`                            | Both billing address lines |
+| `city`, `billingZipcode`, `shippingZipcode` | City and postal codes      |
+| `country`, `provinceCode`                   | Country and region         |
+
+**Order details**, always sent:
+
+| Field            | What it is            |
+| ---------------- | --------------------- |
+| `orderId`        | Shopify order id      |
+| `amount`         | Order amount          |
+| `shippingAmount` | Shipping amount       |
+| `currency`       | Order currency        |
+| `language`       | Shopper language      |
+| `paymentType`    | Payment type          |
+| Cart line items  | The items in the cart |
+
+**Hashes**, only when you pass them: `hashedEmail` and `hashedPhone` from [`identity`](#identifying-the-shopper). The unit computes no hashes itself.
+
+<!-- markdownlint-disable-next-line MD033 -->
+<small>To keep a shopper field from being sent, see [Denying shopper fields](#denying-shopper-fields). Order details cannot be denied.</small>
+
 ### Identifying the shopper
 
 You don't have to hash anything. The unit sends the raw email and phone, and Falcon hashes them itself. Pass hashes in `identity` only when you deny the raw value but still want Falcon to recognise a returning shopper. The prop and every field in it are optional, and a hash you pass takes priority over the raw value. The unit itself hashes nothing, because Shopify's extension sandbox has no Web Crypto; compute the hashes wherever suits you.
@@ -372,7 +405,7 @@ A missing identifier costs you targeting, not rendering. `hashedEmail` matters m
 
 ### Denying shopper fields
 
-By default the unit sends what Shopify gives it. Name any field in `deny` and it is dropped before anything leaves the page:
+By default the unit sends every shopper field in [What Falcon collects](#what-falcon-collects). Name any of them in `deny` and it is dropped before anything leaves the page:
 
 ```tsx
 <FalconOffers
@@ -382,17 +415,7 @@ By default the unit sends what Shopify gives it. Name any field in `deny` and it
 />
 ```
 
-| Field                                       | What it is                 |
-| ------------------------------------------- | -------------------------- |
-| `email`                                     | Shopper email              |
-| `phoneNumber`                               | Shopper phone              |
-| `customerId`                                | Shopify customer id        |
-| `firstName`, `lastName`                     | Shopper name               |
-| `billingAddress`                            | Both billing address lines |
-| `city`, `billingZipcode`, `shippingZipcode` | City and postal codes      |
-| `country`, `provinceCode`                   | Country and region         |
-
-Order facts always travel and cannot be denied: `orderId`, `amount`, `shippingAmount`, `currency`, `language`, `paymentType` and the cart line items. They are what lets the unit run, and none of them identify the shopper.
+Order details always travel and cannot be denied. They are what lets the unit run, and none of them identify the shopper.
 
 What denying costs you, so the choice is an informed one:
 
