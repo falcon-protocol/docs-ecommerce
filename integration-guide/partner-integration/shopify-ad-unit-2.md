@@ -237,7 +237,9 @@ If you would rather Falcon never receive the raw email or phone, deny them and p
 
 #### What Falcon keeps and how it is used
 
-When an order carries an email or an email hash, Falcon keeps a record of that shopper with details from the order, such as the email, name and address. Falcon uses the record to:
+When an order carries an email or an email hash, Falcon keeps a record of that shopper with details from the order, such as the email, name and address. On the shopper record the email is stored only in encrypted form (AES-256-GCM), and Falcon finds a returning shopper by keyed hashes of it rather than by the address itself. The saved record of each request leaves the raw email out.
+
+Falcon uses the shopper record to:
 
 - recognise the same shopper on a later order, so frequency limits apply to the shopper rather than to each order;
 - apply advertisers' [suppression lists](/advertisers/suppression-lists/overview), which stop an advertiser's campaigns from showing to its existing customers.
