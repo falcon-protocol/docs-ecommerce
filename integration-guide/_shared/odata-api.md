@@ -48,6 +48,7 @@ X-Falcon-Public-Key: PUBLIC_KEY
 
 - `count` (number): Number of offers to return. When omitted the placement configuration decides (4 by default, 50 for a placement in test mode)
 - `at.correlationId` (string): Mediation correlation ID. Required in practice when the API is integrated through Falcon Mediation.
+- `promote` (number): Only with `hasPreview=true`. The 1-based position of an offer in the stored preview response. That offer is returned first and the others keep their order. See [Gift with Purchase](/integration-guide/partner-integration/advanced/gift-with-purchase).
 
 ### Customer Data Parameters
 
@@ -96,13 +97,13 @@ USD, EUR, GBP, CAD, AUD, JPY, CNY, NZD, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, 
 
 **`POST` is the recommended way to call `/api/odata`.** `POST` and `GET` accept the same parameters and return the same offers — the only difference is *where* the parameters travel. With `POST` you send them in a JSON request body instead of the URL query string, which keeps PII and line-item data out of URLs and access logs. Use `GET` only for simple browser-side calls where none of that is a concern (see [Using GET](#using-get) below).
 
-**Structuring the body**
+#### Structuring the body
 
 - Keep `placementId` and `sessionId` in the URL query string; send everything else in the JSON body.
 - Use dotted keys that match the query-parameter names exactly — `{ "at.email": "x", "at.orderid": "y" }`. (A nested `at` object — `{ "at": { "email": "x" } }` — is also accepted if you prefer it.)
 - If the same parameter appears in both the query string and the body, the body value takes precedence.
 
-**Rules and traps to watch for**
+#### Rules and traps to watch for
 
 - **Send every value as a string** — including numbers and booleans. A raw JSON number used for an identifier (e.g. `"orderid": 12345678901234567890`) is silently rounded by `JSON.parse` *before the server ever sees it*, corrupting the value. Wrap identifiers, amounts, and counts in quotes. Booleans are coerced to the strings `"true"` / `"false"`.
 - **Keep `placementId` (and `sessionId`) in the query string.** Only PII and line items need to move into the body. Routing/identity params are fine in the URL and keep requests easy to trace.
