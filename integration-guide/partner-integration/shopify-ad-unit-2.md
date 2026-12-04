@@ -207,9 +207,9 @@ The unit runs in the shopper's browser, inside your Shopify extension, and sends
 
 The unit always sends the order details; `deny` and `allow` act on the shopper fields only.
 
-#### Plain text or hashed
+#### How it is sent
 
-Everything above is sent as plain text. The unit hashes nothing, because Shopify's extension sandbox has no Web Crypto. Falcon hashes the email and phone when they arrive.
+Every request goes over HTTPS, so the data is encrypted in transit, and shopper data travels in the request body, never in the URL. The fields are sent as their actual values, not hashed. The unit hashes nothing, because Shopify's extension sandbox has no Web Crypto. Falcon hashes the email and phone when they arrive.
 
 If you would rather Falcon never receive the raw email or phone, deny them and pass your own hashes in [`identity`](#identifying-the-shopper). The raw values then never leave the browser, and Falcon still recognises returning shoppers from the hashes.
 

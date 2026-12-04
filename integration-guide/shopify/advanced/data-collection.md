@@ -10,9 +10,9 @@ The Falcon app's blocks run in the shopper's browser on the Thank You and Order 
 
 <!--@include: ../../_shared/shopify-fields-sent.md-->
 
-## Plain text or hashed
+## How it is sent
 
-All fields are sent as plain text. The app also computes SHA-256 hashes of the email and phone in the browser and sends them alongside the raw values. The email is trimmed and lowercased before hashing, and the phone is put in E.164 form, so `+1 (555) 000-1234` hashes as `+15550001234`.
+Every request goes over HTTPS, so the data is encrypted in transit, and shopper data travels in the request body, never in the URL. The fields are sent as their actual values, not hashed. The app also computes SHA-256 hashes of the email and phone in the browser and sends them alongside. The email is trimmed and lowercased before hashing, and the phone is put in E.164 form, so `+1 (555) 000-1234` hashes as `+15550001234`.
 
 ## Restricting the fields Falcon collects
 
