@@ -49,6 +49,8 @@ GET /api/report
 - Single: `placementId=clx4d5e6f7g8h9i0j1k2l3m4n`
 - Multiple: `placementId=id1,id2,id3` or multiple params
 - `siteId` (string or array): Filter by specific site ID(s) (when `reportType=SITE`)
+- `pubSub1`, `pubSub2`, `pubSub3` (string or array): Filter by the `at.pubSub1/2/3` values sent on your ad requests. Requires pubSub access, see [pubSub reports](#pubsub-reports)
+- Multiple values: repeat the param, e.g. `pubSub1=spring&pubSub1=summer`. Commas are not treated as separators, because a pubSub value may contain one
 
 **Grouping and Breakdown:**
 
@@ -56,6 +58,7 @@ GET /api/report
 - `PLACEMENT`: Group by placement (cannot use with `reportType=SITE`)
 - `SITE`: Group by site (cannot use with `reportType=PLACEMENT`)
 - `COUNTRY`: Group by country
+- `PUBSUB1`, `PUBSUB2`, `PUBSUB3`: Group by the `at.pubSub1/2/3` values sent on your ad requests. Requires pubSub access, see [pubSub reports](#pubsub-reports)
 - Multiple: `groupBy=PLACEMENT&groupBy=COUNTRY`
 - `breakdownBy` (string): Time-based breakdown
 - `DAY`: Daily breakdown
@@ -67,13 +70,14 @@ GET /api/report
 
 The endpoint returns a **bare JSON array** of report rows. There is no `data` wrapper and no `summary` object — totals and averages are not computed by the API. Each element of the array is a single row.
 
-The core fields (`date`, `clicks`, `transactions`, `revenue`, `adUnitDisplays`, `site`, `siteId`) are present on every row. The remaining fields appear only under the conditions noted below.
+The core fields (`date`, `clicks`, `transactions`, `revenue`, `adUnitDisplays`, `site`, `siteId`) are present on every row, except that [pubSub reports](#pubsub-reports) return `conversions` in place of `transactions`. The remaining fields appear only under the conditions noted below.
 
 | Field | Type | Present when | Notes |
 | --- | --- | --- | --- |
 | `date` | string | Always | Format depends on `breakdownBy` — see below |
 | `clicks` | number | Always | Number of clicks on offers |
-| `transactions` | number | Always | Event count of requests that resulted in postback/conversion tracking |
+| `transactions` | number | Always, except on pubSub reports | Event count of requests that resulted in postback/conversion tracking |
+| `conversions` | number | On pubSub reports | Number of conversions reported by advertisers |
 | `revenue` | number | Always | Revenue generated. This is the only revenue field returned |
 | `adUnitDisplays` | number \| null | Always | Number of times the ad unit was displayed. See [Ad unit displays](#ad-unit-displays) |
 | `site` | string | Always | Site name |
@@ -81,6 +85,7 @@ The core fields (`date`, `clicks`, `transactions`, `revenue`, `adUnitDisplays`, 
 | `placement` | string | On `PLACEMENT` reports | Placement name |
 | `placementId` | string | On `PLACEMENT` reports | |
 | `country` | string \| null | When grouped by `COUNTRY` | ISO country code, or `null` when unknown |
+| `pubSub1`, `pubSub2`, `pubSub3` | string \| null | When grouped by `PUBSUB1`, `PUBSUB2` or `PUBSUB3` | The pubSub value, or `null` for requests that did not send that value |
 
 > **`date` format:** when `breakdownBy` is `NONE` (the default), `date` is the report's start date in `YYYY-MM-DD` form (e.g. `"2024-01-01"`). For any time breakdown (`DAY`, `WEEK`, `MONTH`), `date` is formatted as `DD/MM/YYYY` (e.g. `"15/01/2024"`).
 
@@ -97,6 +102,13 @@ curl -X GET "https://pr-api.falconlabs.us/api/report?dateStart=20240101&dateEnd=
 
 ```bash
 curl -X GET "https://pr-api.falconlabs.us/api/report?dateStart=20240101&dateEnd=20240131&placementId=clx4d5e6f7g8h9i0j1k2l3m4n&groupBy=COUNTRY" \
+  -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+```
+
+### Get Daily Report Grouped by pubSub1, for Two pubSub2 Values
+
+```bash
+curl -X GET "https://pr-api.falconlabs.us/api/report?dateStart=20240101&dateEnd=20240131&breakdownBy=DAY&groupBy=PUBSUB1&pubSub2=email&pubSub2=sms" \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
@@ -149,6 +161,19 @@ The response is a bare array of row objects:
 It is reported for information only. It does not change how `revenue` or `transactions` are calculated, and revenue per transaction (RPT) does not depend on it.
 
 Ad unit displays are available from **1 July 2026**. Rows for earlier dates return `null`. A row whose period spans 1 July 2026 (for example a `MONTH` breakdown) counts only the displays from 1 July 2026 onward.
+
+#### pubSub reports
+
+If you send `at.pubSub1`, `at.pubSub2` or `at.pubSub3` on your ad requests, you can group and filter your report by those values. A report becomes a pubSub report when it uses a `PUBSUB1`, `PUBSUB2` or `PUBSUB3` groupBy, or a `pubSub1`, `pubSub2` or `pubSub3` filter.
+
+pubSub reports must be enabled for your account. Without it, a pubSub report is refused with `403 Forbidden`. Contact your Falcon account manager to enable it.
+
+pubSub reports differ from other reports in these ways:
+
+- They include only traffic from ad requests that sent at least one pubSub value. Their totals are lower than your full report when some of your requests send no pubSub value.
+- They return `conversions` instead of `transactions`.
+- They cannot be grouped by `COUNTRY`.
+- `revenue` is your revenue for each placement and day, split between pubSub values by their share of that day's orders.
 
 #### Click-through rate (CTR)
 
