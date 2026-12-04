@@ -17,4 +17,4 @@ Thats it you are ready!
 
 ## What the app sends with each ad request
 
-The Falcon blocks pass the order data Shopify exposes on the Thank You and Order Status pages (order id, amount, currency, language, country, the hashed customer identifiers) and the order's line items as `at.lineItems`, a JSON array with one entry per product (variant and product ids, SKU, variant title, vendor, product type, quantity, line total and currency). Line items power product-aware offer targeting; nothing else needs to be configured on your side.
+The Falcon blocks pass the order and shopper data Shopify exposes on the Thank You and Order Status pages; [Data collection](./shopify/advanced/data-collection) lists every field and what Falcon keeps. The order's line items go as `at.lineItems`, a JSON array with one entry per product (variant and product ids, SKU, variant title, vendor, product type, quantity, line total and currency). Line items power product-aware offer targeting; nothing else needs to be configured on your side.
