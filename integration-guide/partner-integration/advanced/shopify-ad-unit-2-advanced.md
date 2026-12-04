@@ -27,15 +27,15 @@ Both are optional, both take the same field names, and both filter on the page b
 
 `allow` accepts the same fields as `deny`:
 
-| Field                                       | What it is                 |
-| ------------------------------------------- | -------------------------- |
-| `email`                                     | Shopper email              |
-| `phoneNumber`                               | Shopper phone              |
-| `customerId`                                | Shopify customer id        |
-| `firstName`, `lastName`                     | Shopper name               |
-| `billingAddress`                            | Both billing address lines |
-| `city`, `billingZipcode`, `shippingZipcode` | City and postal codes      |
-| `country`, `provinceCode`                   | Country and region         |
+| Field                                       | What it is                    |
+| ------------------------------------------- | ----------------------------- |
+| `email`                                     | Shopper email                 |
+| `phoneNumber`                               | Shopper phone                 |
+| `customerId`                                | Shopify customer id           |
+| `firstName`, `lastName`                     | Shopper name                  |
+| `billingAddress`                            | First line of billing address |
+| `city`, `billingZipcode`, `shippingZipcode` | City and postal codes         |
+| `country`, `provinceCode`                   | Country and region            |
 
 The example above sends the shopper's email and country, and nothing else about the shopper.
 

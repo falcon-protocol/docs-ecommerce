@@ -55,6 +55,17 @@
             {
               "text": "Step by step",
               "link": "/integration-guide/shopify/shopify-onboarding"
+            },
+            {
+              "text": "Advanced",
+              "link": "",
+              "collapsed": true,
+              "items": [
+                {
+                  "text": "Data collection",
+                  "link": "/integration-guide/shopify/advanced/data-collection"
+                }
+              ]
             }
           ]
         },
