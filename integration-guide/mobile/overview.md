@@ -16,7 +16,7 @@ Falcon Perks can be displayed in iOS, Android and React Native apps using a **We
 ## WebView URL
 
 ```text
-https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID
+https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID&sdkVariant=webSDKApp
 ```
 
 | Parameter | Required | Description |
@@ -24,6 +24,7 @@ https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessio
 | `placement` | Yes | Your placement ID |
 | `apiKey` | Yes | Your Falcon API key |
 | `sessionId` | Yes | A unique session identifier (e.g., UUID). Generate a new one per session. |
+| `sdkVariant` | Yes | Always `webSDKApp`, spelled exactly like that (it is case-sensitive). It tells Falcon the page was opened by an app, so your traffic is reported as app traffic. If you use the Falcon iOS or Android SDK instead of your own WebView, leave it out: the SDK sets its own value. |
 
 ## Bridge Protocol
 
@@ -59,7 +60,7 @@ When you receive a `click` event, open the `clickUrl` in the system browser or a
 You can pass user and order attributes to improve offer targeting and personalization. Attributes are passed as `at.*` query parameters on the WebView URL:
 
 ```text
-https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID&at.email=user@example.com&at.firstname=John&at.country=US&at.orderId=ORD-123&at.amount=99.99
+https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID&sdkVariant=webSDKApp&at.email=user@example.com&at.firstname=John&at.country=US&at.orderId=ORD-123&at.amount=99.99
 ```
 
 | Parameter | Description |

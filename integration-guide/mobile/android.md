@@ -81,7 +81,8 @@ class PerksActivity : AppCompatActivity() {
         val url = "https://pr.falconlabs.us/ui/webview" +
             "?placement=$placementId" +
             "&apiKey=$apiKey" +
-            "&sessionId=$sessionId"
+            "&sessionId=$sessionId" +
+            "&sdkVariant=webSDKApp"
 
         webView.loadUrl(url)
     }
@@ -136,6 +137,7 @@ fun loadPerks(apiKey: String, placementId: String, email: String? = null, firstN
         .appendQueryParameter("placement", placementId)
         .appendQueryParameter("apiKey", apiKey)
         .appendQueryParameter("sessionId", sessionId)
+        .appendQueryParameter("sdkVariant", "webSDKApp")
         .apply {
             email?.let { appendQueryParameter("at.email", it) }
             firstName?.let { appendQueryParameter("at.firstname", it) }
@@ -220,6 +222,7 @@ class FalconPerksActivity : AppCompatActivity() {
             .appendQueryParameter("placement", placementId)
             .appendQueryParameter("apiKey", apiKey)
             .appendQueryParameter("sessionId", sessionId)
+            .appendQueryParameter("sdkVariant", "webSDKApp")
             .apply {
                 email?.let { appendQueryParameter("at.email", it) }
                 firstName?.let { appendQueryParameter("at.firstname", it) }
@@ -292,7 +295,7 @@ fun FalconPerksWebView(apiKey: String, placementId: String) {
     val context = LocalContext.current
     val sessionId = remember { UUID.randomUUID().toString() }
     val url = "https://pr.falconlabs.us/ui/webview" +
-        "?placement=$placementId&apiKey=$apiKey&sessionId=$sessionId"
+        "?placement=$placementId&apiKey=$apiKey&sessionId=$sessionId&sdkVariant=webSDKApp"
 
     AndroidView(
         factory = { ctx ->

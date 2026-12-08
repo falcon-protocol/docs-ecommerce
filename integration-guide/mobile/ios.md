@@ -61,6 +61,7 @@ func loadPerks(apiKey: String, placementId: String) {
         + "?placement=\(placementId)"
         + "&apiKey=\(apiKey)"
         + "&sessionId=\(sessionId)"
+        + "&sdkVariant=webSDKApp"
 
     if let url = URL(string: urlString) {
         webView.load(URLRequest(url: url))
@@ -110,6 +111,7 @@ func loadPerks(apiKey: String, placementId: String, email: String?, firstName: S
         URLQueryItem(name: "placement", value: placementId),
         URLQueryItem(name: "apiKey", value: apiKey),
         URLQueryItem(name: "sessionId", value: sessionId),
+        URLQueryItem(name: "sdkVariant", value: "webSDKApp"),
     ]
     if let email = email {
         components.queryItems?.append(URLQueryItem(name: "at.email", value: email))
@@ -187,6 +189,7 @@ class FalconPerksViewController: UIViewController,
             URLQueryItem(name: "placement", value: placementId),
             URLQueryItem(name: "apiKey", value: apiKey),
             URLQueryItem(name: "sessionId", value: sessionId),
+            URLQueryItem(name: "sdkVariant", value: "webSDKApp"),
         ]
         if let email = email {
             components.queryItems?.append(URLQueryItem(name: "at.email", value: email))
