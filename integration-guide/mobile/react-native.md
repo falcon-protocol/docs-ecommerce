@@ -108,6 +108,7 @@ export function FalconPlacement({
       apiKey,
       placement,
       sessionId: newSessionId(), // one per placement load
+      sdkVariant: 'webSDKApp', // tells Falcon an app opened the page; exact value
     });
     if (embedded) params.set('mode', 'embedded');
     if (isSandbox) params.set('isSandbox', 'true');
