@@ -42,7 +42,7 @@ All API responses follow this format:
 
 **GET** `/api/placements`
 
-Retrieves paginated list of placements for the authenticated publisher.
+Retrieves a paginated list of placements for the authenticated publisher.
 
 **Authentication**: API Token Authentication
 

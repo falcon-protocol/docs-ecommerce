@@ -28,7 +28,7 @@
 
 1. Customers are offered the same price as an existing plan.
 2. Both the bundle publisher and merchant apps are discounted individually.
-3. Customers pays for each part of the bundle separately in each app.
+3. Customers pay for each part of the bundle separately in each app.
 
 ## Soft - Below market rate
 
@@ -38,7 +38,7 @@
 
 1. Customers are offered a more expensive plan.
 2. Each app in bundle is still discounted less than its market rate.
-3. Customers pays for each part of the bundle separately in each app.
+3. Customers pay for each part of the bundle separately in each app.
 
 ## Super - No added cost
 
@@ -48,10 +48,10 @@
 
 1. Customers are offered the same price as an existing plan.
 2. Both the bundle publisher and merchant apps are discounted individually.
-3. Customers pay once in the bundle publisher app and unlocks all apps in
+3. Customers pay once in the bundle publisher app and unlock all apps in
    bundle.
 
-## Super -below market rate
+## Super - Below market rate
 
 ![Super bundle less market price](./images/super-bundle-less-market-price.png)
 
@@ -59,7 +59,7 @@
 
 1. Customers are offered a more expensive plan.
 2. Each app in bundle is still discounted less than its market rate.
-3. Customers pay once in the bundle publisher app and unlocks all apps in
+3. Customers pay once in the bundle publisher app and unlock all apps in
    bundle.
 
 ## Exit offer
@@ -73,6 +73,6 @@
 
 ![Winback bundle](./images/winback-bundle.png)
 
-1. Customers cancels or attempts to cancel subscription.
+1. Customers cancel or attempt to cancel subscription.
 2. Customers presented with bundle offer as value add sweetener to retain
    subscription or resubscribe.

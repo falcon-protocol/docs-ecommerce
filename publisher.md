@@ -12,7 +12,7 @@ your consumers if you are not a subscription service.
 When selling bundles there are two money flow scenarios:
 
 1. Super bundle - In a super bundle you as the seller act as the single merchant
-   in front of consumer. They will pay you and you will collect all money that
+   in front of the consumer. They will pay you and you will collect all money that
    shall be split among the businesses that are included in this bundle
    offering.
 2. Soft bundle - In a soft bundle the consumer is receiving the bundle through
@@ -21,7 +21,7 @@ When selling bundles there are two money flow scenarios:
 
 In either scenario, Falcon Protocol will handle all money state management
 between you and the relevant merchants of the bundles. Both collecting and
-granting / reimitting commissions to the relevant merchant according to the
+granting / remitting commissions to the relevant merchant according to the
 bundle terms.
 
 ## Receiving Commissions
@@ -44,4 +44,4 @@ commissions you receive from merchants.
    offering. This can lead to further increases in the conversion rate of the
    bundle. In this scenario Falcon Protocol will handle the discounting
    calculations and provide this data during the bundle presentation and
-   purchase from to the end consumer.
+   purchase flow to the end consumer.

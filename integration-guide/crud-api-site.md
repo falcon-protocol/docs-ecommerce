@@ -42,7 +42,7 @@ All API responses follow this format:
 
 **GET** `/api/site`
 
-Retrieves paginated list of sites for the authenticated publisher.
+Retrieves a paginated list of sites for the authenticated publisher.
 
 **Authentication**: API Token Authentication
 

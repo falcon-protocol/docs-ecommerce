@@ -27,7 +27,7 @@ model" below for how Save vs. Publish works.
   deploys. Editors publish on demand; batched edits go live together.
 - **Deletions are the exception** — Sveltia commits deletes WITHOUT `[skip ci]`, so a
   delete triggers the normal push deploy and goes live immediately (no Publish needed).
-- Every save/delete is a commit on `main`: full history, revertable. Tracked in Git, not PRs.
+- Every save/delete is a commit on `main`: full history, revertible. Tracked in Git, not PRs.
 
 ## Collections & content model
 

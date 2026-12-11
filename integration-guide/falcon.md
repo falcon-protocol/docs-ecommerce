@@ -2,7 +2,7 @@
 
 ## Overview
 
-Falcon Labs provides a web2app solution for onboarding news customers on a
+Falcon Labs provides a web2app solution for onboarding new customers on a
 subscription bundle offering through a web funnel.
 
 [Coming soon.]

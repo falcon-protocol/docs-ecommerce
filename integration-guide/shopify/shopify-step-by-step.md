@@ -6,7 +6,7 @@ Falcon powers the Post Purchase Offers of over **4,500 brands** in the Shopify e
 
 Before, Falcon was only available through a private app link, but we just made it public, so everyone can start using Falcon 🎉
 
-This article will guide you through the set up process, so you can start monetizing your Thank You and Order Status pages.
+This article will guide you through the setup process, so you can start monetizing your Thank You and Order Status pages.
 
 ## 1. Install our App
 
@@ -28,7 +28,7 @@ You can find our public Shopify App listing here: <https://apps.shopify.com/falc
 
 **Step 4**: Provide information about your Shopper Demographics. This can be an estimate of what type of shoppers are your ideal target and actual customers.
 
-Use the bar to increase or decrease the Gender Demographics split, by default it is 50/50 split between female and male, but if most of your shoppers are female, you can shift the bar to the left to decrease the male % and increase the female %.
+Use the bar to increase or decrease the Gender Demographics split, by default it is a 50/50 split between female and male, but if most of your shoppers are female, you can shift the bar to the left to decrease the male % and increase the female %.
 
 If you don’t know the exact information, don’t worry, as you can change this later on, and estimates work just fine.
 
@@ -42,7 +42,7 @@ To clarify, the Thank You page is the one that your customers see once their ord
 
 ![Step 5](./images/5.png)
 
-The “Preview Offers” link highlighted above, a new tab will open and we will take you to your Checkout and Customer Account editor inside Shopify.
+When you click the “Preview Offers” link highlighted above, a new tab will open and we will take you to your Checkout and Customer Account editor inside Shopify.
 
 To see a preview of the offers, navigate to the Thank You page as follows:
 
@@ -50,7 +50,7 @@ To see a preview of the offers, navigate to the Thank You page as follows:
 
 Once you click on the Thank You page, you should see a preview of a sample offer.
 
-![Step 5](./images/7.png)
+![Step 7](./images/7.png)
 
 You can repeat the same process to see the Order Status page preview:
 

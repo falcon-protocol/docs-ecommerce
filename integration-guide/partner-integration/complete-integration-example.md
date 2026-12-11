@@ -19,7 +19,7 @@ PLATFORM_TOKEN="plat_1234567890abcdef1234567890abcdef"
 # Step 1: Create Publisher
 echo "Step 1: Creating publisher..."
 PUBLISHER_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/v1/publishers" \
-  -H "Authorization: Bearer${PLATFORM_TOKEN}" \
+  -H "Authorization: Bearer ${PLATFORM_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "My Fashion Store",
@@ -32,14 +32,14 @@ PUBLISHER_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/v1/publishers" \
 PUBLIC_KEY=$(echo $PUBLISHER_RESPONSE | jq -r '.data.publicKeys[0]')
 PRIVATE_KEY=$(echo $PUBLISHER_RESPONSE | jq -r '.data.privateKeys[0].bearer')
 
-echo "Public Key:$PUBLIC_KEY"
-echo "Private Key:$PRIVATE_KEY"
+echo "Public Key: $PUBLIC_KEY"
+echo "Private Key: $PRIVATE_KEY"
 
 # Step 2: Create Site
 echo ""
 echo "Step 2: Creating site..."
 SITE_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/site" \
-  -H "Authorization: Bearer${PRIVATE_KEY}" \
+  -H "Authorization: Bearer ${PRIVATE_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "My Fashion Store",
@@ -48,13 +48,13 @@ SITE_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/site" \
   }')
 
 SITE_ID=$(echo $SITE_RESPONSE | jq -r '.data.id')
-echo "Site ID:$SITE_ID"
+echo "Site ID: $SITE_ID"
 
 # Step 3: Create Placement (defaults to test mode)
 echo ""
 echo "Step 3: Creating placement..."
 PLACEMENT_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/placements" \
-  -H "Authorization: Bearer${PRIVATE_KEY}" \
+  -H "Authorization: Bearer ${PRIVATE_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Thank You Page Ad",
@@ -64,7 +64,7 @@ PLACEMENT_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/placements" \
   }')
 
 PLACEMENT_ID=$(echo $PLACEMENT_RESPONSE | jq -r '.data.id')
-echo "Placement ID:$PLACEMENT_ID"
+echo "Placement ID: $PLACEMENT_ID"
 ```
 
 > Test mode reminder: Step 3 omits `isLiveMode` (defaulting to `false`), which puts the placement in **test mode** — OData will return mock offers, not real ones from the network. Production publishers that should serve real offers must pass `isLiveMode: true`. See the [Placements API](./placements-api) for details.
@@ -92,9 +92,9 @@ curl -s -X POST "${BASE_URL}/api/odata?placementId=${PLACEMENT_ID}&sessionId=tes
 
 echo ""
 echo "Integration complete!"
-echo "Public Key:$PUBLIC_KEY"
-echo "Private Key:$PRIVATE_KEY"
-echo "Placement ID:$PLACEMENT_ID"
+echo "Public Key: $PUBLIC_KEY"
+echo "Private Key: $PRIVATE_KEY"
+echo "Placement ID: $PLACEMENT_ID"
 ```
 
 Each offer in the response includes three URLs you'll wire up in the next step:

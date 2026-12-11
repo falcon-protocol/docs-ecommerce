@@ -16,7 +16,7 @@ The following are the core entities within a Perk Program
 ### Perk
 
 Perks are deals on either physical or digital services that can be redeemed by a
-customer. They typically take the form; extended free trials, discounts,
+customer. They typically take the form of: extended free trials, discounts,
 credits, or other benefits.
 
 ### Perk Publisher
