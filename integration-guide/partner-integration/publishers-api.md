@@ -453,9 +453,7 @@ curl -X GET https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
     {
       "id": "cm1a2b3c4d5e6f7g8h9i0j1k",
       "name": "Default API Token",
-      "bearer": "falcon_sk_xyz789abc123def456ghi789jkl012mno345",
-      "revenueAccess": true,
-      "grossAccess": false,
+      "bearerPrefix": "a1b2c3d4",
       "createdAt": "2024-01-15T10:30:00.000Z"
     }
   ]

@@ -282,9 +282,7 @@ Retrieves all API tokens for a publisher. Users can only access tokens for their
     {
       "id": "token_id",
       "name": "Token Name",
-      "bearer": "falcon_xxx...",
-      "revenueAccess": true,
-      "grossAccess": false,
+      "bearerPrefix": "a1b2c3d4",
       "createdAt": "2024-01-01T00:00:00.000Z"
     }
   ]
@@ -323,9 +321,7 @@ type PublisherResponse = {
 type PublisherApiTokenResponse = {
   id: string;
   name: string;
-  bearer: string;
-  revenueAccess: boolean;
-  grossAccess: boolean;
+  bearerPrefix: string | null; // first 8 characters; the full token is shown once, on creation
   createdAt: string; // ISO 8601 timestamp
 };
 ```
@@ -606,17 +602,13 @@ curl -X GET http://localhost:4000/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0g1h/api
     {
       "id": "cm1a2b3c4d5e6f7g8h9i0j1k",
       "name": "Default API Token",
-      "bearer": "falcon_sk_xyz789abc123def456ghi789jkl012mno345",
-      "revenueAccess": true,
-      "grossAccess": false,
+      "bearerPrefix": "a1b2c3d4",
       "createdAt": "2024-01-15T10:30:00.000Z"
     },
     {
       "id": "cm4c5d6e7f8g9h0i1j2k3l4m",
       "name": "Analytics Token",
-      "bearer": "falcon_sk_def456ghi789jkl012mno345pqr678stu901",
-      "revenueAccess": true,
-      "grossAccess": true,
+      "bearerPrefix": "e5f6g7h8",
       "createdAt": "2024-01-16T08:20:00.000Z"
     }
   ]
