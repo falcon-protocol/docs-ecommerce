@@ -45,9 +45,9 @@ utilize any brand assets for the purposes of their marketing of the bundle.
 
 ## Entitlement Integration
 
-Merchants must integration with the Falcon protocols entitlement APIs in order
+Merchants must integrate with the Falcon Protocol's entitlement APIs in order
 to distribute across the network. The entitlement API is a webhook based
 messaging protocol. Falcon Protocol will call your webhook with notifications on
 the subscription status of consumers that purchase bundles in all bundle forms
-(soft,super etc.) Your responsibility is to process these messages and grant or
+(soft, super, etc.) Your responsibility is to process these messages and grant or
 restrict access to your subscription service accordingly.

@@ -26,7 +26,7 @@ must subscribe to each app individually to maintain access.
 ### Lifecycle sequence
 
 - Merchant apps in the bundle define special deal pricing only available to the
-  resller
+  reseller
 - The reseller merchandises this special pricing as part of a subscription
   bundle in their app. The customer will make one subscription payment to the
   reseller application.
@@ -79,10 +79,10 @@ subscription in their own app which is exclusive to the bundle reseller.
 ### Lifecycle sequence
 
 - Merchant apps in the bundle define special deal pricing only available to the
-  resller
+  reseller
 - The reseller merchandises this special pricing as part of a subscription
   bundle in their app. The customer will only receive this special pricing after
-  subscribing to the resllers apps.
+  subscribing to the reseller's apps.
 - Upon subscription the customer is granted deal access to the merchant app and
   is directed to authenticate with the merchant app and receive their discounted
   plan.

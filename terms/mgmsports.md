@@ -16,4 +16,4 @@ Massachusetts BetMGM Sports Disclaimer: By April 1st, 2026 all MA local advertis
 
 Massachusetts BetMGM Sports Disclaimer: By April 1st, 2026 all MA local advertising must incorporate the “PlayWell” logo and PlayWell tagline consistent with the attached Sports Wagering Operator Guidance on MA Problem Gambling Helpline and MGC Responsible Gaming Message – this messaging will be replacing the current GameSense messaging that is in the disclaimer. We are not required to remove or revise existing advertisements currently in circulation. This guidance applies to new advertising or materials released on or after April 1, 2026.
 
-States Available: Illinois, New York, Tennessee, Iowa, Louisiana, Washington D.C., Wyoming, Kansas, Ohio, , Colorado, Virginia, Maryland, Massachusetts, Mississippi, Ontario, and Kentucky
+States Available: Illinois, New York, Tennessee, Iowa, Louisiana, Washington D.C., Wyoming, Kansas, Ohio, Colorado, Virginia, Maryland, Massachusetts, Mississippi, Ontario, and Kentucky
