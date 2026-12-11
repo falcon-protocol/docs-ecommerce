@@ -1,7 +1,3 @@
----
-title: "Google Ad Manager Integration"
----
-
 # Google Ad Manager Integration
 
 ## Overview

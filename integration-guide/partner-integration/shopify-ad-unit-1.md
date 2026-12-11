@@ -1,7 +1,3 @@
----
-title: "Shopify Ad Unit (1.x)"
----
-
 # Shopify Ad Unit (1.x)
 
 ## Overview

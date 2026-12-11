@@ -1,7 +1,3 @@
----
-title: "Shopify Ad Unit (2.0)"
----
-
 # Shopify Ad Unit (2.0)
 
 Add the Falcon offers unit to your Shopify app using Preact and Shopify's web components (API version 2026-04). You mount one component, `FalconOffers`, and pass it two required props. It reads the order and the shopper from Shopify, requests offers, and renders them. You pull updates with one command. Two builds ship, `full/` and `lite/`; [§4](#4-what-is-in-the-templates-folder) says which to pick.

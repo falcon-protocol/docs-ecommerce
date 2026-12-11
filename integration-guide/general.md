@@ -1,7 +1,3 @@
----
-title: "General Web Integration"
----
-
 # General Web Integration
 
 ## Overview

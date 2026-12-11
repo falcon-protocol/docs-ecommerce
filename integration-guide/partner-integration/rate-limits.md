@@ -20,7 +20,7 @@ Falcon implements rate limiting to ensure service stability and fair usage acros
 
 All API responses include rate limit information in headers:
 
-```
+```text
 X-RateLimit-Limit: 60
 X-RateLimit-Remaining: 45
 X-RateLimit-Reset: 2024-01-15T10:45:00.000Z

@@ -1,5 +1,4 @@
 ---
-title: Partner Rewards Integration - Hosted webview placement
 description: Falcon Partner Rewards is a hosted page that presents relevant offers to your users after a key moment in your app. It runs inside your webview with no SDK install and no authentication. The placement and key are preconfigured on the Falcon side, so the URL works the moment you load it and you can take it live as is.
 ---
 

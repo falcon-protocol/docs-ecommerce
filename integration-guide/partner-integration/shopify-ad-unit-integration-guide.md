@@ -1,7 +1,3 @@
----
-title: "Shopify Ad Unit — Integration Guide"
----
-
 # Shopify Ad Unit (Preact) — Integration Guide
 
 The [plugin guide](./shopify-ad-unit-1) covers installing the templates and their props. This guide is the code around them.

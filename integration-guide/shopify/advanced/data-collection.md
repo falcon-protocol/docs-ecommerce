@@ -1,7 +1,3 @@
----
-title: "Data collection"
----
-
 # What the Falcon Shopify app collects
 
 The Falcon app's blocks run in the shopper's browser on the Thank You and Order Status pages, and send everything from there directly to Falcon. Nothing passes through your servers. For each order the blocks make a configuration request and an offers request, then a tracking request for each offer the shopper sees or clicks.

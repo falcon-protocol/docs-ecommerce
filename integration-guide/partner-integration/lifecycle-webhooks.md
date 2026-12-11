@@ -26,7 +26,7 @@ Without these notifications, Falcon may investigate traffic drops as potential t
 
 Use the publisher's **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
@@ -34,7 +34,7 @@ Authorization: Bearer PUBLISHER_PRIVATE_KEY
 
 Use your **Platform Token** (for service-level operations) or **Private Key** (for publisher self-management):
 
-```
+```text
 Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 ```
 
@@ -53,7 +53,7 @@ Lifecycle endpoints have dedicated rate limits separate from other API operation
 
 All lifecycle API responses include rate limit information:
 
-```
+```text
 X-RateLimit-Limit: 50
 X-RateLimit-Remaining: 49
 X-RateLimit-Reset: 2024-01-15T10:45:00.000Z
@@ -79,21 +79,21 @@ X-RateLimit-Reset: 2024-01-15T10:45:00.000Z
 
 Notify Falcon when a site is removed from your platform entirely.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PATCH /api/site/:id/status
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher's **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -110,7 +110,7 @@ Authorization: Bearer PUBLISHER_PRIVATE_KEY
 
 - `reason` (string): Human-readable explanation for the status change
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/status](https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/status) \
@@ -122,7 +122,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/s
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -137,9 +137,9 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/s
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Invalid Status Value**
+##### 400 Bad Request - Invalid Status Value
 
 ```json
 {
@@ -147,7 +147,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/s
 }
 ```
 
-**404 Not Found - Site Not Found**
+##### 404 Not Found - Site Not Found
 
 ```json
 {
@@ -163,21 +163,21 @@ Notify Falcon when a merchant explicitly disables or enables ads for a specific 
 
 > Important: Use this endpoint when a merchant toggles ad preferences in your platform's settings. This tells Falcon the traffic drop is a deliberate merchant choice (not a technical issue) and enables win-back conversations.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PATCH /api/site/:id/ads
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher's **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -194,7 +194,7 @@ Authorization: Bearer PUBLISHER_PRIVATE_KEY
 
 - `reason` (string): Context about why the merchant made this choice (helps with win-back conversations)
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/ads](https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/ads) \
@@ -206,7 +206,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/a
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -221,9 +221,9 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/a
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Invalid Value**
+##### 400 Bad Request - Invalid Value
 
 ```json
 {
@@ -237,17 +237,17 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m/a
 
 Notify Falcon when a merchant leaves your platform entirely (e.g., uninstalls your app, cancels subscription, churns).
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PATCH /api/v1/publishers/:id/status
 ```
 
-### Authentication
+#### Authentication
 
 Use your **Platform Token** or the publisher's **Private Key**:
 
-```
+```text
 Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 ```
 
@@ -256,7 +256,7 @@ Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 - **Platform Token**: Can only modify publishers created under your platform
 - **Private Key**: Can only modify the publisher's own account
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -273,7 +273,7 @@ Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 
 - `reason` (string): Human-readable explanation (e.g., "app uninstalled", "subscription cancelled")
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8h9i0j1k/status](https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8h9i0j1k/status) \
@@ -285,7 +285,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -300,9 +300,9 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Invalid Status Value**
+##### 400 Bad Request - Invalid Status Value
 
 ```json
 {
@@ -310,7 +310,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
 }
 ```
 
-**401 Unauthorized - Invalid Token**
+##### 401 Unauthorized - Invalid Token
 
 ```json
 {
@@ -318,7 +318,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
 }
 ```
 
-**403 Forbidden - Access Denied**
+##### 403 Forbidden - Access Denied
 
 ```json
 {
@@ -326,7 +326,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
 }
 ```
 
-**404 Not Found - Publisher Not Found**
+##### 404 Not Found - Publisher Not Found
 
 ```json
 {
@@ -342,21 +342,21 @@ Notify Falcon when a merchant explicitly disables or enables ads at the publishe
 
 > Important: Use this endpoint when a merchant toggles ad preferences in your platform's account settings. This tells Falcon the traffic drop is a deliberate merchant choice (not a technical issue) and enables win-back conversations.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PATCH /api/v1/publishers/:id/ads
 ```
 
-### Authentication
+#### Authentication
 
 Use your **Platform Token** or the publisher's **Private Key**:
 
-```
+```text
 Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 ```
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -373,7 +373,7 @@ Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 
 - `reason` (string): Context about why the merchant made this choice
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8h9i0j1k/ads](https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8h9i0j1k/ads) \
@@ -385,7 +385,7 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -400,9 +400,9 @@ curl -X PATCH [https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Invalid Value**
+##### 400 Bad Request - Invalid Value
 
 ```json
 {

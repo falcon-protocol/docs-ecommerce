@@ -1,7 +1,3 @@
----
-title: "Placement API Documentation"
----
-
 # Placement API Documentation
 
 **Base URL**: `/api/placements`
@@ -127,7 +123,7 @@ Creates a new placement for the authenticated publisher.
 **Validation Rules**:
 
 - **Either** `siteId` **OR** both `storeName` and `storeUrl` must be provided
-- URLs must be valid format (https://example.com) or domain name (example.com)
+- URLs must be valid format (<https://example.com>) or domain name (example.com)
 - Template must be integer between 1 and 15 if provided
 
 **Response** (201):
@@ -1012,5 +1008,5 @@ curl -X POST http://localhost:4000/api/placements \
 1. **Template Range**: Templates are numbered 1-15, each representing different UI configurations
 2. **Test vs Live Mode**: `isLiveMode` flag controls whether placement serves live ads or test content
 3. **Flexible Site Creation**: Placements can be created with existing sites or trigger new site creation
-4. **URL Flexibility**: Both full URLs (https://example.com) and domain names (example.com) are accepted
+4. **URL Flexibility**: Both full URLs (<https://example.com>) and domain names (example.com) are accepted
 5. **Custom Data**: The `data` field allows storing custom configuration as JSON objects

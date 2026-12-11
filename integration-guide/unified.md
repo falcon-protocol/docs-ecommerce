@@ -1,7 +1,3 @@
----
-title: "Unified Web Integration"
----
-
 # Unified Web Integration
 
 ## Overview

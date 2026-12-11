@@ -1,5 +1,4 @@
 ---
-title: "File Format Reference"
 description: "CSV format for Falcon suppression list files: hashing rules, full lists, diffs, examples, and validation."
 ---
 

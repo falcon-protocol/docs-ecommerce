@@ -1,7 +1,3 @@
----
-title: "Gift with Purchase — Integration Guide"
----
-
 # Gift with Purchase — Integration Guide
 
 Compute an offer at one point in a shopper's journey (e.g. the checkout page) and render the

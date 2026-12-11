@@ -1,6 +1,5 @@
 ---
 layout: blank-page
-title: Terms and Conditions
 ---
 
 # Affiliate Agreement

@@ -1,7 +1,3 @@
----
-title: "How to get started with Falcon on Shopify?"
----
-
 # How to get started with Falcon on Shopify?
 
 Getting started with Falcon is super easy, and should take less than 10 minutes 🚀
@@ -12,11 +8,11 @@ Before, Falcon was only available through a private app link, but we just made i
 
 This article will guide you through the set up process, so you can start monetizing your Thank You and Order Status pages.
 
-### 1. Install our App
+## 1. Install our App
 
-You can find our public Shopify App listing here: https://apps.shopify.com/falcon-cross-sell.
+You can find our public Shopify App listing here: <https://apps.shopify.com/falcon-cross-sell>.
 
-### 2. Onboarding Flow
+## 2. Onboarding Flow
 
 **Step 1**: After installing our app, you will see Falcon’s onboarding flow. You can click **_next_** to begin with the process.
 
@@ -60,4 +56,4 @@ You can repeat the same process to see the Order Status page preview:
 
 ![Step 8](./images/8.png)
 
-### 3. The final step, let’s go live
+## 3. The final step, let’s go live

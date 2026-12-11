@@ -13,7 +13,7 @@ export default {
 
   setup() {
     const route = useRoute();
-    const { frontmatter } = useData();
+    const { frontmatter, page } = useData();
     let zoomInstance = null;
 
     const initZoom = () => {
@@ -25,7 +25,8 @@ export default {
 
     const updateTitle = () => {
       if (frontmatter.value.layout === "blank-page") {
-        document.title = frontmatter.value.title || "Falcon Ecommerce";
+        document.title =
+          frontmatter.value.title || page.value.title || "Falcon Ecommerce";
       }
     };
 

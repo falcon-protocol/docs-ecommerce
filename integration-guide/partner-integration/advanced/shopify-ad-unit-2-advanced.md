@@ -1,7 +1,3 @@
----
-title: "Shopify Partner SDK 2.0 Advanced Features"
----
-
 # Shopify Partner SDK 2.0 Advanced Features
 
 Optional features of the [Shopify Ad Unit (2.0)](../shopify-ad-unit-2) that most integrations don't need. The base integration — mounting `FalconOffers`, identifying the shopper, and denying fields with `deny` — is covered in the main guide. Reach for a page here only when the default behaviour isn't what you want.

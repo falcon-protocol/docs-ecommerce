@@ -1,5 +1,4 @@
 ---
-title: "Sending Your List"
 description: "How to upload suppression list files to Falcon's S3 bucket: upload location, access setup from your AWS account, file naming, and troubleshooting."
 ---
 

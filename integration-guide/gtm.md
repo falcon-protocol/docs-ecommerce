@@ -1,7 +1,3 @@
----
-title: "Google Tag Manager Integration"
----
-
 # Google Tag Manager Integration
 
 ## Overview
