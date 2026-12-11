@@ -1,0 +1,35 @@
+name: Typos
+
+# Spell-checks every Markdown file the pull request adds or changes, the whole file.
+# Files the PR does not touch are not checked. Allowed words live in _typos.toml.
+on:
+  pull_request:
+    paths:
+      - '**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  typos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: List changed Markdown files
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          files=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA...$HEAD_SHA" -- '*.md' | grep -v '^node_modules/' | tr '\n' ' ' || true)
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Check changed Markdown files for typos
+        if: steps.changed.outputs.files != ''
+        uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
+        with:
+          files: ${{ steps.changed.outputs.files }}

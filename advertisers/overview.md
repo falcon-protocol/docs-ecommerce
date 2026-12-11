@@ -1,5 +1,4 @@
 ---
-title: "For Advertisers"
 description: "Documentation for advertisers on the features they can use on the Falcon ads network."
 ---
 

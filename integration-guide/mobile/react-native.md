@@ -1,7 +1,3 @@
----
-title: "React Native / Expo Integration"
----
-
 # React Native / Expo Integration
 
 Display Falcon Perks in a React Native or Expo app using [`react-native-webview`](https://github.com/react-native-webview/react-native-webview). This is the same Falcon page our iOS and Android SDKs render, so you get the same offers and layouts. No native SDK or native module is required, and it works in Expo Go.

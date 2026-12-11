@@ -1,7 +1,3 @@
----
-title: "DSAR API Guide"
----
-
 # DSAR API Guide
 
 Falcon's **DSAR (Data Subject Access Request) API** lets you forward consumer
@@ -15,7 +11,7 @@ way to track and submit DSARs instead of handling them manually over email.
 
 ## Base Endpoint
 
-```
+```text
 https://pr-api.falconlabs.us/api/v1/dsar
 ```
 
@@ -24,7 +20,7 @@ https://pr-api.falconlabs.us/api/v1/dsar
 A DSAR can be submitted with either a **PUBLISHER** token or a **SERVICE**
 (platform) token. Pass it as a bearer token:
 
-```
+```text
 Authorization: Bearer <YOUR_TOKEN>
 ```
 
@@ -51,7 +47,7 @@ workflow.
 
 ### Endpoint
 
-```
+```text
 POST /api/v1/dsar/deletion-requests
 ```
 
@@ -59,7 +55,7 @@ POST /api/v1/dsar/deletion-requests
 
 Bearer token (PUBLISHER or SERVICE):
 
-```
+```text
 Authorization: Bearer <YOUR_TOKEN>
 ```
 
@@ -69,7 +65,7 @@ Identify the consumer with one or more of the identifiers below. These are the
 same identity fields used by the [OData API](/integration-guide/partner-integration/odata-api),
 so you can reuse the values you already send at offer time.
 
-**At least one identifier is required.**
+#### At least one identifier is required
 
 ```json
 {
@@ -134,7 +130,7 @@ All errors share a common envelope: a human-readable `error`, a machine-readable
 `code`, a `timestamp`, and a `requestId` you can quote to support. Validation
 errors (400) also return a `details` array.
 
-**400 Bad Request — No identifier supplied**
+#### 400 Bad Request — No identifier supplied
 
 ```json
 {
@@ -146,7 +142,7 @@ errors (400) also return a `details` array.
 }
 ```
 
-**401 Unauthorized — Invalid or missing token**
+#### 401 Unauthorized — Invalid or missing token
 
 ```json
 {
@@ -157,7 +153,7 @@ errors (400) also return a `details` array.
 }
 ```
 
-**429 Too Many Requests — Rate limit exceeded**
+#### 429 Too Many Requests — Rate limit exceeded
 
 Includes a `Retry-After` response header and a `details.retryAfter` hint (in
 seconds) telling you when to retry.

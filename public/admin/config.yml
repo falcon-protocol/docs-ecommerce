@@ -106,7 +106,6 @@ collections:
     label_singular: Partner Integration page
     folder: integration-guide/partner-integration
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -120,7 +119,6 @@ collections:
     label_singular: Publisher Integration page
     folder: integration-guide/publisher-integration
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -134,7 +132,6 @@ collections:
     label_singular: Mobile page
     folder: integration-guide/mobile
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -148,7 +145,6 @@ collections:
     label_singular: iOS page
     folder: integration-guide/ios
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -162,7 +158,6 @@ collections:
     label_singular: Android page
     folder: integration-guide/android
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -176,7 +171,6 @@ collections:
     label_singular: Shopify page
     folder: integration-guide/shopify
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -190,7 +184,6 @@ collections:
     label_singular: Advanced partner page
     folder: integration-guide/partner-integration/advanced
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -204,7 +197,6 @@ collections:
     label_singular: Advertiser page
     folder: advertisers
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -218,7 +210,6 @@ collections:
     label_singular: Suppression Lists page
     folder: advertisers/suppression-lists
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:

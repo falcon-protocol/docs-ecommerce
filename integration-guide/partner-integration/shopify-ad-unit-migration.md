@@ -1,7 +1,3 @@
----
-title: "Migrating to Shopify Ad Unit 2.0"
----
-
 # Migrating to Shopify Ad Unit 2.0
 
 This guide is for partners already running a 1.x integration. For a first-time setup, read [Shopify Ad Unit (2.0)](./shopify-ad-unit-2) instead.

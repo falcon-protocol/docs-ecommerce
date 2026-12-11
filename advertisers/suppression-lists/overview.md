@@ -1,5 +1,4 @@
 ---
-title: "Suppression Lists"
 description: "Send Falcon a hashed list of your existing customers so your campaigns stop being shown to them."
 ---
 

@@ -1,7 +1,3 @@
----
-title: "Android Integration"
----
-
 # Android Integration
 
 This page covers the native **Falcon Android SDK** (recommended). For the
@@ -158,7 +154,7 @@ Override the visual appearance of a placement by passing a `FalconStyle` value.
 All fields are optional; omit a field to keep the placement's built-in default.
 
 | Field | Type | If omitted |
-|---|---|---|
+| --- | --- | --- |
 | `widgetBackgroundColor` | ARGB `@ColorInt` | server default (typically transparent) |
 | `slotBackgroundColor` | ARGB `@ColorInt` | server default (typically white) |
 | `slotPadding` | `Int` | server default |
@@ -195,7 +191,7 @@ updates. To forward callbacks and events to your analytics tool, see
 [Events & Analytics](/integration-guide/android/events-analytics).
 
 | Callback | Description |
-|---|---|
+| --- | --- |
 | `onLoad` | Called once when the placement has rendered content. |
 | `onUnload` | Called when the placement is removed from the UI. |
 | `onError` | Called with an `Exception` when the placement cannot be shown. |
@@ -231,7 +227,7 @@ collapsed at height 0, `onShouldHideLoadingIndicator` is called, and neither
 ### Errors
 
 | Case | Meaning |
-|---|---|
+| --- | --- |
 | `FalconError.InitNotCalled` | `Falcon.execute` was called before `Falcon.initSdk`. |
 | `FalconError.PlacementLoadError` | The placement failed to load from the Falcon backend. |
 
@@ -254,7 +250,7 @@ Falcon.events("APP_NATIVE_ESSENTIAL_0.1") { event ->
 ```
 
 | Event | Description |
-|---|---|
+| --- | --- |
 | `PlacementInteractive` | More than 50% of the placement has been visible on screen for at least 1 second. Fired at most once per `execute` call. |
 | `PlacementCompleted` | The placement was engaged with and removed from the UI. |
 | `PlacementFailure` | The placement failed to load; inspect `event.error` for details. |

@@ -10,15 +10,15 @@ Sites represent individual stores or websites within a publisher's account. Each
 
 ### Base Endpoint
 
-```
+```text
 https://pr-api.falconlabs.us/api/site
 ```
 
-### **Authentication**
+### Authentication
 
 All Site API endpoints require **PUBLISHER Token Authentication**.
 
-```
+```text
 Authorization: Bearer <PUBLISHER_TOKEN>
 ```
 
@@ -26,13 +26,13 @@ Authorization: Bearer <PUBLISHER_TOKEN>
 
 Creates a new site under a publisher account.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 POST /api/site
 ```
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -66,11 +66,11 @@ POST /api/site
 
 > **Important for Ad Optimization:** Providing accurate demographic and business data (`orderVolume`, `averageOrder`, `ageDemographics`, `genderDemographics`, `categoryName`) is critical for delivering relevant offers and maximizing revenue.
 
-### Category Name Options (153 Categories)
+#### Category Name Options (153 Categories)
 
 Category matching is case-sensitive and must use exact format `Major Vertical > Sub-Vertical`:
 
-### Category
+#### Category
 
 Apparel and Fashion > Clothing and Apparel
 
@@ -376,7 +376,7 @@ Travel, Tourism, and Transport > Timeshare
 
 Travel, Tourism, and Transport > Tours and Local Experiences
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X POST https://pr-api.falconlabs.us/api/site \
@@ -396,7 +396,7 @@ curl -X POST https://pr-api.falconlabs.us/api/site \
   }'
 ```
 
-### Success Response (201 Created)
+#### Success Response (201 Created)
 
 The create response returns only the site's own fields. Optional fields (`description`, `orderVolume`, `averageOrder`, `ageDemographics`, `genderDemographics`, `domain`) are echoed back only if they were sent in the request. The `category` object and `adsEnabled` field are **not** returned on create — `category` is available via `GET /api/site/{id}?include=relations`, and `adsEnabled` is returned only by the lifecycle endpoints (`PATCH /api/site/:id/ads` and `PATCH /api/site/:id/status`).
 
@@ -420,7 +420,7 @@ The create response returns only the site's own fields. Optional fields (`descri
 }
 ```
 
-### **Idempotent Behavior - Existing Site Returned**
+#### Idempotent Behavior - Existing Site Returned
 
 **Important Behavioral Note:** If a site with the same name already exists for this publisher, the API returns the existing site (200 OK) instead of throwing a conflict error. This is intentional to support idempotent site creation.
 
@@ -446,9 +446,9 @@ The create response returns only the site's own fields. Optional fields (`descri
 
 **Note:** You can distinguish between a newly created site and an existing site by comparing the `createdAt` timestamp. If the site was just created, `createdAt` will be very recent. For existing sites, `createdAt` may be older.
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Validation Failed**
+##### 400 Bad Request - Validation Failed
 
 ```json
 {
@@ -474,7 +474,7 @@ The create response returns only the site's own fields. Optional fields (`descri
 }
 ```
 
-**401 Unauthorized**
+##### 401 Unauthorized
 
 ```json
 {
@@ -490,28 +490,28 @@ The create response returns only the site's own fields. Optional fields (`descri
 
 Retrieves a single site by ID.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 GET /api/site/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -541,9 +541,9 @@ curl -X GET https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
 
 > **Note:** `adsEnabled` is not part of the standard site object. It is returned only by the lifecycle endpoints (`PATCH /api/site/:id/ads` and `PATCH /api/site/:id/status`). The `category` relation is included only when you pass `?include=relations`.
 
-### Error Responses
+#### Error Responses
 
-**404 Not Found**
+##### 404 Not Found
 
 ```json
 {
@@ -561,35 +561,35 @@ curl -X GET https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
 
 Retrieves all sites for a publisher.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 GET /api/site
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Query Parameters
+#### Query Parameters
 
 - `skip` (number, default: 0): Number of records to skip
 - `take` (number, default: 50, max: 100): Number of records to return
 - `include` (string): Set to "relations" to include related data
 - `stats` (boolean): Set to true to include site statistics
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET "https://pr-api.falconlabs.us/api/site?skip=0&take=20" \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -623,21 +623,21 @@ curl -X GET "https://pr-api.falconlabs.us/api/site?skip=0&take=20" \
 
 Updates an existing site’s information.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PUT /api/site/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Request Body
+#### Request Body
 
 All fields are optional:
 
@@ -652,7 +652,7 @@ All fields are optional:
 }
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PUT https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
@@ -664,7 +664,7 @@ curl -X PUT https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -680,13 +680,13 @@ curl -X PUT https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
 }
 ```
 
-### **Update Site Status (Lifecycle Management)**
+### Update Site Status (Lifecycle Management)
 
 Updates the operational status of a site (active/inactive). Use this endpoint to activate or deactivate sites based on store lifecycle events.
 
 **Endpoint:**
 
-```
+```text
 PATCH /api/site/:id/status
 ```
 
@@ -772,13 +772,13 @@ curl -X PATCH https://pr-api.falconlabs.us/api/site/cm2a3b4c5d6e7f8g9h0i1j2k/sta
 
 ---
 
-### **Update Site Ads Status (Lifecycle Management)**
+### Update Site Ads Status (Lifecycle Management)
 
 Updates the ad serving status for a site independently from site status.
 
 **Endpoint:**
 
-```
+```text
 PATCH /api/site/:id/ads
 ```
 
@@ -865,7 +865,7 @@ curl -X PATCH https://pr-api.falconlabs.us/api/site/cm2a3b4c5d6e7f8g9h0i1j2k/ads
 
 ---
 
-### **Site Lifecycle Management Notes**
+### Site Lifecycle Management Notes
 
 **Status vs Ads Enabled:**
 
@@ -893,28 +893,28 @@ Deletes a site and all associated placements.
 
 > Warning: This action is irreversible. All placements and historical data will be permanently deleted.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 DELETE /api/site/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X DELETE https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -923,9 +923,9 @@ curl -X DELETE https://pr-api.falconlabs.us/api/site/clx3c4d5e6f7g8h9i0j1k2l3m \
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**403 Forbidden - Active Placements**
+##### 403 Forbidden - Active Placements
 
 ```json
 {

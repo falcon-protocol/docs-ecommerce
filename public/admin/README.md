@@ -1,7 +1,7 @@
 # Sveltia CMS
 
 A Git-backed CMS that lets non-developers edit this docs site without touching Git.
-Editors go to **https://docs.falconlabs.us/admin/**, sign in with GitHub, and edit
+Editors go to **<https://docs.falconlabs.us/admin/>**, sign in with GitHub, and edit
 content through a form UI.
 
 There is **no PR/review flow** — this is straight-to-`main` by design. See "Publishing

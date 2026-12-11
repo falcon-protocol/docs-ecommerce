@@ -3,12 +3,14 @@
 This is a vitepress project
 
 ## Installing vitepress
-```
+
+```text
 npm i vitepress
 ```
 
 ## Local development server
-```
+
+```text
 npm run docs:dev
 ```
 
@@ -27,7 +29,7 @@ The `_shared/` directory is excluded from the build via `srcExclude: ["**/_share
 ### Current partials and their consumers
 
 | Partial | Consumed by |
-|---|---|
+| --- | --- |
 | `_shared/odata-api.md` | `publisher-integration/odata-api.md`, `partner-integration/odata-api.md` |
 | `_shared/click-api.md` | `publisher-integration/click-api.md`, `partner-integration/click-api.md` |
 | `_shared/impression-api.md` | `publisher-integration/impression-api.md`, `partner-integration/impression-api.md` |
