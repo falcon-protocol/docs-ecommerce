@@ -14,6 +14,11 @@ npm i vitepress
 npm run docs:dev
 ```
 
+## Writing a page
+
+- The page title comes from its first `#` heading, so do not add `title` to the frontmatter. Use `title` only on a page with no `#` heading.
+- Every pull request runs markdownlint and typos on the Markdown files it changes. Rule exceptions live in `.markdownlint.json`; allowed words live in `_typos.toml`.
+
 ## Content reuse (`_shared/` partials)
 
 Some API reference content is displayed from multiple places in the sidebar. For example, the OData, Click, and Impression APIs each appear under both **Publisher Integration** and **Partner Integration**, and the Reporting API appears both as a standalone guide and as part of **Partner Integration**.
