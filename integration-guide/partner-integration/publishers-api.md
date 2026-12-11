@@ -10,11 +10,11 @@ Publishers represent store owners or merchants in Falcon's system. This is the t
 
 ### Base Endpoint
 
-```
+```text
 https://pr-api.falconlabs.us/api/v1/publishers
 ```
 
-### **Authentication Types**
+### Authentication Types
 
 - **Service Authentication**: Required for creating and listing publishers (use platform token)
 - **Publisher Token Authentication**: Required for accessing and updating specific publisher data (use PUBLISHER token)
@@ -23,21 +23,21 @@ https://pr-api.falconlabs.us/api/v1/publishers
 
 Creates a new publisher account and automatically generates API tokens.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 POST /api/v1/publishers
 ```
 
-### Authentication
+#### Authentication
 
 Service Authentication (Platform Token):
 
-```
+```text
 Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 ```
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -58,7 +58,7 @@ Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 
 - `contactPhone` (string): Optional, non-empty string if provided, trimmed
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
@@ -72,7 +72,7 @@ curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
   }'
 ```
 
-### Success Response (201 Created)
+#### Success Response (201 Created)
 
 ```json
 {
@@ -104,9 +104,9 @@ curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
 
 > **Critical:** Store both `publicKeys[0]` and `privateKeys[0].bearer` securely. The private key (PUBLISHER token) grants full access to manage the publisher's account.
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Validation Failed**
+##### 400 Bad Request - Validation Failed
 
 ```json
 {
@@ -120,7 +120,7 @@ curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
 }
 ```
 
-**401 Unauthorized - Invalid Platform Token**
+##### 401 Unauthorized - Invalid Platform Token
 
 ```json
 {
@@ -130,7 +130,7 @@ curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
 }
 ```
 
-**409 Conflict - Duplicate Publisher Name**
+##### 409 Conflict - Duplicate Publisher Name
 
 ```json
 {
@@ -145,7 +145,7 @@ curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
 }
 ```
 
-**500 Internal Server Error**
+##### 500 Internal Server Error
 
 ```json
 {
@@ -157,13 +157,13 @@ curl -X POST https://pr-api.falconlabs.us/api/v1/publishers \
 }
 ```
 
-### **Get Current Publisher**
+### Get Current Publisher
 
 Retrieves the publisher associated with the current API token.
 
-### **Endpoint**
+#### Endpoint
 
-```
+```text
 GET /api/v1/publishers/me
 ```
 
@@ -173,7 +173,7 @@ GET /api/v1/publishers/me
 
 • `include` (optional): Set to "relations" to include related sites
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET "https://pr-api.falconlabs.us/api/v1/publishers/me?include=relations" \
@@ -205,17 +205,17 @@ curl -X GET "https://pr-api.falconlabs.us/api/v1/publishers/me?include=relations
 
 Retrieves a specific publisher by ID. Users can only access their own publisher data.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 GET /api/v1/publishers/:id
 ```
 
-### Authentication
+#### Authentication
 
 **Authentication:** PUBLISHER Token:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
@@ -227,14 +227,14 @@ Authorization: Bearer PUBLISHER_PRIVATE_KEY
 
 - `include` (optional): Set to "relations" to include related sites
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0g1h \
   -H "Authorization: Bearer falcon_sk_xyz789abc123def456ghi789jkl012mno345"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -252,9 +252,9 @@ curl -X GET https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**404 Not Found**
+##### 404 Not Found
 
 ```json
 {
@@ -272,34 +272,34 @@ curl -X GET https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
 
 Retrieves paginated list of all publishers (Service Authentication only).
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 GET /api/v1/publishers
 ```
 
-### Authentication
+#### Authentication
 
 Use your **Platform Token**:
 
-```
+```text
 Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 ```
 
-### Query Parameters
+#### Query Parameters
 
 - `skip` (optional): Number of records to skip (default: 0, must be non-negative integer)
 - `take` (optional): Number of records to return (1-100, default: 50)
 - `include` (optional): Set to "relations" to include related sites
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET "https://pr-api.falconlabs.us/api/v1/publishers?skip=0&take=10&include=relations" \
   -H "Authorization: Bearer plat_1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -332,17 +332,17 @@ curl -X GET "https://pr-api.falconlabs.us/api/v1/publishers?skip=0&take=10&inclu
 
 Updates publisher information. Users can only update their own publisher data.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PUT /api/v1/publishers/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
@@ -350,7 +350,7 @@ Authorization: Bearer PUBLISHER_PRIVATE_KEY
 
 - `id`: Publisher ID (required, non-empty string)
 
-### Request Body
+#### Request Body
 
 All fields are optional. Only include fields you want to update:
 
@@ -363,14 +363,14 @@ All fields are optional. Only include fields you want to update:
 }
 ```
 
-### **Validation Rules:**
+#### Validation Rules
 
 - `name`: Optional, 1-255 characters if provided, trimmed
 - `contactName`: Optional, non-empty string if provided, trimmed
 - `contactEmail`: Optional, valid email format if provided, trimmed
 - `contactPhone`: Optional, non-empty string if provided, trimmed
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PUT https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0g1h \
@@ -381,7 +381,7 @@ curl -X PUT https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -396,9 +396,9 @@ curl -X PUT https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**400 Bad Request - Invalid Field**
+##### 400 Bad Request - Invalid Field
 
 ```json
 {
@@ -409,7 +409,7 @@ curl -X PUT https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
 }
 ```
 
-**409 Conflict - Duplicate Email**
+##### 409 Conflict - Duplicate Email
 
 ```json
 {
@@ -421,13 +421,13 @@ curl -X PUT https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
 }
 ```
 
-### **Get Publisher API Tokens**
+### Get Publisher API Tokens
 
 Retrieves all API tokens for a publisher.
 
-### **Endpoint:**
+#### Endpoint
 
-```
+```text
 GET /api/v1/publishers/:id/api-tokens
 ```
 
@@ -437,14 +437,14 @@ GET /api/v1/publishers/:id/api-tokens
 
 - `id`: Publisher ID (required, non-empty string)
 
-### **Example Request:**
+#### Example Request
 
 ```bash
 curl -X GET https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0g1h/api-tokens \
   -H "Authorization: Bearer falcon_sk_xyz789abc123def456ghi789jkl012mno345"
 ```
 
-### **Success Response (200 OK):**
+#### Success Response (200 OK)
 
 ```json
 {
@@ -460,19 +460,19 @@ curl -X GET https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0
 }
 ```
 
-### **Update Publisher Status (Lifecycle Management)**
+### Update Publisher Status (Lifecycle Management)
 
 Updates the operational status of a publisher (active/inactive). Use this endpoint for lifecycle events like app installation/uninstallation or account suspension.
 
-### **Endpoint:**
+#### Endpoint
 
-```
+```text
 PATCH /api/v1/publishers/:id/status
 ```
 
 **Authentication:** PUBLISHER, SERVICE, or ADMIN Token
 
-### **Authorization:**
+#### Authorization
 
 - **PUBLISHER tokens**: Can only update their own publisher
 - **SERVICE tokens**: Can update publishers matching their platform
@@ -482,7 +482,7 @@ PATCH /api/v1/publishers/:id/status
 
 - `id`: Publisher ID (required, non-empty string)
 
-### **Request Body:**
+#### Request Body
 
 ```json
 {
@@ -496,7 +496,7 @@ PATCH /api/v1/publishers/:id/status
 - `status`: **Required**, must be "active" or "inactive"
 - `reason`: Optional, string describing the reason for the status change
 
-### **Example Request:**
+#### Example Request
 
 ```bash
 curl -X PATCH https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9f0g1h/status \
@@ -508,7 +508,7 @@ curl -X PATCH https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9
   }'
 ```
 
-### **Success Response (200 OK):**
+#### Success Response (200 OK)
 
 ```json
 {
@@ -523,7 +523,7 @@ curl -X PATCH https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9
 }
 ```
 
-### **Use Cases:**
+#### Use Cases
 
 - **Store Installation**: Set status to "active" when a store is first installed
 - **Store Uninstallation**: Set status to "inactive" when a store is uninstalled
@@ -540,13 +540,13 @@ curl -X PATCH https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9
 
 ---
 
-### **Update Publisher Ads Status (Lifecycle Management)**
+### Update Publisher Ads Status (Lifecycle Management)
 
 Updates the ad serving status for a publisher independently from publisher status.
 
-### **Endpoint:**
+#### Endpoint
 
-```
+```text
 PATCH /api/v1/publishers/:id/ads
 ```
 
@@ -562,7 +562,7 @@ PATCH /api/v1/publishers/:id/ads
 
 - `id`: Publisher ID (required, non-empty string)
 
-### **Request Body:**
+#### Request Body
 
 ```json
 {
@@ -588,7 +588,7 @@ curl -X PATCH https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9
   }'
 ```
 
-### **Success Response (200 OK):**
+#### Success Response (200 OK)
 
 ```json
 {
@@ -603,7 +603,7 @@ curl -X PATCH https://pr-api.falconlabs.us/api/v1/publishers/cm1x2y3z4a5b6c7d8e9
 }
 ```
 
-### **Use Cases:**
+#### Use Cases
 
 - **Payment Verification**: Enable ads after publisher completes payment setup
 - **Contract Expiration**: Disable ads when publisher's contract expires
@@ -618,28 +618,28 @@ Deletes a publisher and all associated sites and placements.
 
 > Warning: This action is irreversible. All sites, placements, and historical data will be permanently deleted.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 DELETE /api/v1/publishers/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X DELETE https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8h9i0j1k \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -648,9 +648,9 @@ curl -X DELETE https://pr-api.falconlabs.us/api/v1/publishers/clx1a2b3c4d5e6f7g8
 }
 ```
 
-### Error Responses
+#### Error Responses
 
-**403 Forbidden - Active Placements**
+##### 403 Forbidden - Active Placements
 
 ```json
 {
