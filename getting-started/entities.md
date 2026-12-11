@@ -8,6 +8,7 @@ In order to best use Falcon, it is recommended to first understand the core data
 model and lifecycle of a Perk Program.
 
 ::: tip What you will learn on this page
+
 - Entities within a Perk Program
 - Relationships between entities
 :::
