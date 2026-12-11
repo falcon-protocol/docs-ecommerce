@@ -8,6 +8,7 @@ In order to best use Falcon, it is recommended to first understand the core data
 model and lifecycle of a Perk Program.
 
 ::: tip What you will learn on this page
+
 - Entities within a Perk Program
 - Relationships between entities
 :::
@@ -28,4 +29,4 @@ An e-commerce store that offers Perks to their customers.
 
 ### Perk Advertiser
 
-An advertiser that is partnering with falcon to drive distribution of their offers.
+An advertiser that is partnering with Falcon to drive distribution of their offers.
