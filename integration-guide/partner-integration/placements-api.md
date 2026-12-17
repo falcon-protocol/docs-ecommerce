@@ -28,7 +28,7 @@ Authorization: Bearer <PUBLISHER_TOKEN>
 
 Creates a new placement (ad unit).
 
-> Default behavior — test mode: Newly created placements default to **test mode** (`isLiveMode: false`). In test mode the OData endpoint returns non-production mock offers — they are **not** real offers from the Falcon network and will not generate revenue or attribution. This is the expected default on the staging environment and for initial UA / test stores you spin up in production while validating an integration. When you create real publishers in production that should serve actual offers, you must explicitly pass `isLiveMode: true` on the create request (or flip the flag later via the Update Placement endpoint).
+> Default behavior — live: Newly created placements default to **live** (`isLiveMode: true`) and serve real offers from the Falcon network. To create a test placement, for example for a UA / test store while you validate an integration, pass `isLiveMode: false` on the create request (or flip the flag later via the Update Placement endpoint). In test mode the OData endpoint returns non-production mock offers — they are **not** real offers from the Falcon network and will not generate revenue or attribution.
 
 #### Endpoint
 
@@ -65,17 +65,21 @@ POST /api/placements
 - `shopifyUrl`: Optional, valid URL or domain
 - `pageType`: Optional, must be valid PageType enum value
   - Valid values: `THANK_YOU_PAGE`, `ORDER_PAGE`
-- `isLiveMode`: Optional, boolean (defaults to `false`)
-  - `false` (default): Placement is in **test mode** — OData returns non-production mock/test ads. Expected for staging and for initial UA/test stores in production.
-  - `true`: Placement serves **real offers** from the Falcon network. Required for any real publisher in production that should generate impressions, clicks, and revenue.
-- `template`: Optional, integer between 1 and 21
+- `surfaceType`: Optional, must be valid SurfaceType enum value
+  - Valid values: `CONFIRMATION`, `STATUS`, `INFLOW`, `STANDALONE`
+  - Defaults from `pageType`: `THANK_YOU_PAGE` gives `CONFIRMATION`, `ORDER_PAGE` gives `STATUS`
+- `userInitiated`: Optional, boolean (defaults to `false`). Set `true` when the shopper opens the unit themselves, for example from a link or a button.
+- `isLiveMode`: Optional, boolean (defaults to `true`)
+  - `true` (default): Placement serves **real offers** from the Falcon network and generates impressions, clicks, and revenue.
+  - `false`: Placement is in **test mode** — OData returns non-production mock/test ads. Use it for UA/test stores while you validate an integration.
+- `template`: Optional, integer template ID. Your Falcon contact tells you which template to use. For a PerkWall, use `31` (see [PerkWall: Order Email Integration](/integration-guide/perkwall-order-email-integration)).
 - `data`: Optional, custom data object for placement configuration
 
 **Validation Rules:**
 
 - **Either** `siteId` **OR** both `storeName` and `storeUrl` must be provided
 - URLs must be valid format ([https://example.com](https://example.com/)) or domain name (example.com)
-- Template must be integer between 1 and 21 if provided
+- Template must be a supported template ID if provided
 
 #### Example Request (with existing site)
 
@@ -175,7 +179,7 @@ The create response contains only `id` and `name`. To read the full placement (s
 {
   "error": "Request validation failed",
   "code": "VALIDATION_FAILED",
-  "details": ["template: Template must be an integer between 1 and 21"],
+  "details": ["template: Template must be an integer between 1 and 34"],
   "timestamp": "2024-01-15T10:30:00.000Z"
 }
 ```
