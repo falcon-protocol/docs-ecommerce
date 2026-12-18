@@ -167,6 +167,12 @@
           "items": []
         },
         {
+          "text": "Order Email Placement",
+          "link": "/integration-guide/perkwall-order-email-integration",
+          "collapsed": false,
+          "items": []
+        },
+        {
           "text": "Advanced",
           "link": "",
           "collapsed": true,
