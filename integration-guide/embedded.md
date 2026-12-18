@@ -1,12 +1,10 @@
----
-title: "Embedded Web Integration"
----
-
 # Embedded Web Integration
 
 ## Overview
 
 The Falcon SDK supports **embedded mode**, which renders promotional content directly within a container on your webpage, rather than as a fullscreen overlay. This allows for seamless integration of offers within your existing page layout (e.g., order confirmation pages, account dashboards, checkout flows).
+
+> **See also:** [Falcon PerkWall](/integration-guide/falcon-perkwall) — a branded perks page of up to 10 offers that you can drop in as an embedded block using this same integration.
 
 ## Quick Integration Guide
 
@@ -25,7 +23,7 @@ Add the Falcon embedded SDK script to your HTML page:
 </head>
 ```
 
-> **Staging:** Use `https://d6y5cd3imay52.cloudfront.net/sdk/staging/embedded-sdk.js` and your staging API key while testing. See [Staging Environment](./partner-integration/staging-environment) for the full URL reference across all three Web SDKs.
+> **Staging:** Use `https://d6y5cd3imay52.cloudfront.net/sdk/staging/embedded-sdk.js` and your staging API key while testing. See [Staging Environment](./partner-integration/staging-environment) for the full URL reference across the Web SDKs.
 
 ### Step 3: Create HTML Container
 
@@ -40,7 +38,7 @@ Add a container element where the promotional content will render:
 - **Desktop:** 580px × 260px (minimum)
 - **Mobile:** 479px × 400px (minimum)
 
-> **Note:** These dimensions are a starting size to reserve space before the offer loads, not a size the offer will stretch to fill. The offer's height automatically adjusts to match its own content. See [Container Sizing](#1-container-sizing) in Best Practices to avoid empty space below the offer.
+> **Note:** These dimensions are a starting size to reserve space before the offer loads, not a size the offer will stretch to fill. The offer's height automatically adjusts to match its own content. See [Container Sizing](#container-sizing) in Best Practices to avoid empty space below the offer.
 
 ### Step 4: Initialize with Single API Call
 
@@ -153,6 +151,8 @@ The SDK handles errors internally and logs them to console:
 - The method returns a `Promise<void>` but is fire-and-forget — all errors are handled internally, so `await` is not required
 - Multiple calls with different placements will work, but avoid duplicate placement IDs
 
+> **Need to reload the unit on the same page?** `init()` creates the ad unit internally and hands nothing back, so there is no way to tear it down and start over. If your page can be opened more than once in a single session (a single-page app route, a drawer, a tab), use [Embedded SDK Manual Control](/integration-guide/embedded-sdk-instance) instead. It exposes the instance along with `show()`, `hide()`, and `destroy()`.
+
 ## Configuration
 
 ### `FalconAdsConfig`
@@ -183,6 +183,15 @@ FalconAds.init({
 Types for the SDK (add once, e.g. in `falcon-ads.d.ts`):
 
 ```typescript
+// Any JSON value. Objects and arrays are serialized by the SDK before sending.
+type JsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
 declare const FalconAds: {
   init(config: FalconAdsConfig): Promise<void>;
 };
@@ -209,6 +218,10 @@ interface FalconAdsAttributes {
   category?: string;
   /** Order or product subcategory */
   subcategory?: string;
+  /** Colour scheme of your page. "dark" renders the widget's dark palette */
+  theme?: "dark" | "light";
+  /** Background for the dark palette, hex only. Too light a colour is ignored */
+  darkBgColor?: string;
   /** Order total as a string (e.g. "99.99") */
   amount?: string;
   /** Customer first name */
@@ -229,7 +242,7 @@ interface FalconAdsAttributes {
   paymenttype?: string;
   /** First 6 digits of credit card (BIN) */
   ccbin?: string;
-  /** Customer phone, hashed (SHA-256, lowercase) on your end. Pass this or `mobile`, not both */
+  /** Customer phone in E.164 format (e.g. `+15550001234`), hashed (SHA-256, lowercase hex) on your end. Pass this or `mobile`, not both */
   hashedPhone?: string;
   /** Customer mobile phone number, plain text. Hashed in the browser the same way as `email` */
   mobile?: string;
@@ -241,8 +254,8 @@ interface FalconAdsAttributes {
   age?: string;
   /** Customer gender */
   gender?: string;
-  /** Cart items as a JSON string */
-  cartItems?: string;
+  /** Cart or order line items as JSON, an array or object in your own shape */
+  lineItems?: JsonValue;
 }
 ```
 
@@ -308,7 +321,7 @@ FalconAds.init({
 
 ## Best Practices
 
-### 1. Container Sizing
+### Container Sizing
 
 The SDK automatically adjusts the offer's height to match its own content. It does not stretch to fill whatever height you give the container. Treat the dimensions below as a **minimum starting size** to reserve space before the offer loads, not a fixed size the offer will grow or shrink to fill. If the container is taller than the offer needs, the extra space stays empty underneath it.
 
@@ -345,7 +358,7 @@ The SDK automatically adjusts the offer's height to match its own content. It do
 
 Width behaves differently from height: the offer fills 100% of the container's width, so a fixed width is safe to use.
 
-### 2. Container Must Exist Before Initialization
+### Container Must Exist Before Initialization
 
 Ensure the container element is in the DOM before calling `FalconAds.init()`:
 
@@ -370,7 +383,7 @@ Ensure the container element is in the DOM before calling `FalconAds.init()`:
 <div id="falcon-ads-container"></div>
 ```
 
-### 3. Place Script Near Closing `</body>` Tag
+### Place Script Near Closing `</body>` Tag
 
 For best performance, place the SDK script and initialization at the bottom of your page:
 
@@ -389,7 +402,7 @@ For best performance, place the SDK script and initialization at the bottom of y
 </body>
 ```
 
-### 4. Use Unique Container IDs
+### Use Unique Container IDs
 
 Each placement should have its own unique container:
 
@@ -450,6 +463,18 @@ Each placement should have its own unique container:
 
 ### Common Issues and Solutions
 
+#### "Placement already in use" error
+
+**Problem:** `[FalconAds] Init failed: Error: Placement "YOUR_PLACEMENT_ID" already in use`
+
+The unit renders the first time, then fails when the page is opened again.
+
+**Solution:**
+
+- One placement ID can have one live ad unit at a time
+- `FalconAds.init()` creates that unit internally and gives you no way to remove it
+- Switch to [Embedded SDK Manual Control](/integration-guide/embedded-sdk-instance), which hands you the instance and a `destroy()` method to call before rendering again
+
 #### "Container not found" error
 
 **Problem:** `[FalconAds] Container not found: "falcon-ads-container"`
@@ -506,7 +531,7 @@ Each placement should have its own unique container:
 
 **Cause:** The offer's height is sized to its own content, not to the container. If the container has a fixed `height` set higher than what the offer needs (for example, higher than the recommended minimum), the leftover space is that gap.
 
-**Solution:** Use `min-height` instead of a fixed `height` on the container so it can shrink to match the offer's rendered size. See [Container Sizing](#1-container-sizing).
+**Solution:** Use `min-height` instead of a fixed `height` on the container so it can shrink to match the offer's rendered size. See [Container Sizing](#container-sizing).
 
 #### No offers display (no error)
 
@@ -540,15 +565,12 @@ Before going live, verify:
 
 ## Additional Features
 
-Need more control over the integration? The SDK also supports an advanced API with:
+Need more control over the integration? Two advanced options are documented:
 
-- Custom user attributes for personalization
-- Event callbacks (ready, click, close)
-- Manual control over loading and display timing
-- Programmatic show/hide control
-- Support for dynamic content updates
+- [Embedded SDK Callbacks](/integration-guide/embedded-sdk-callbacks) — hook show, view, click, close, and ready events into your own analytics, without leaving `FalconAds.init()`
+- [Embedded SDK Manual Control](/integration-guide/embedded-sdk-instance) — hold the ad-unit instance yourself for `show()`, `hide()`, and `destroy()`, which is what a page the visitor can reopen needs
 
-**Contact your Falcon Labs account manager** to learn about advanced integration options.
+For anything not covered there, contact your Falcon Labs account manager.
 
 ## Support
 

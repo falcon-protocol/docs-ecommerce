@@ -21,18 +21,18 @@ Platform tokens are used **ONLY** to create publisher accounts on behalf of merc
 
 **Platform Token** (Publisher creation only):
 
-```
+```text
 Authorization: Bearer plat_1234567890abcdef1234567890abcdef
 ```
 
 **Public Key** (Fetching offers only):
 
-```
+```text
 Authorization: Bearer pub_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
 ```
 
 **Private Key** (Sites, placements, reporting):
 
-```
+```text
 Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
 ```

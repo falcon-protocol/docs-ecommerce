@@ -1,8 +1,4 @@
----
-title: Flutter SDK Integration (Deprecated)
----
-
-# Flutter SDK Integration
+# Flutter SDK Integration (Deprecated)
 
 ::: warning Deprecated
 This Flutter SDK integration guide is deprecated. For mobile integration, use the WebView approach instead: [iOS](/integration-guide/mobile/ios) | [Android](/integration-guide/mobile/android). The WebView integration works with any native app framework including Flutter.
@@ -41,7 +37,7 @@ results in a better user experience.
 await FalconSDK.init('YOUR_SDK_KEY');
 ```
 
-Once the SDK is loaded you are ready to call any of its method to surface Perk
+Once the SDK is loaded you are ready to call any of its methods to surface Perk
 offerings in your application.
 
 ## Create Placement
@@ -61,6 +57,7 @@ to your subscribers.
 ## Load Perks
 
 Load the Perks into the Placement. This will fetch the Perks from the Falcon
+backend.
 
 ```dart
 final isReady = await instance.loadPerks();
@@ -88,7 +85,7 @@ instance.setDelegate(PerksDelegate(
     // Perks are ready to be shown
   },
   onClick: (int index) {
-    // User has clicked to redeem one of the promotions and navigated outside the app to the perk providers page.
+    // User has clicked to redeem one of the promotions and navigated outside the app to the perk provider's page.
   },
   onOpen: () {
     // Perks unit has been opened

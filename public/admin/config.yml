@@ -106,7 +106,6 @@ collections:
     label_singular: Partner Integration page
     folder: integration-guide/partner-integration
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -120,7 +119,6 @@ collections:
     label_singular: Publisher Integration page
     folder: integration-guide/publisher-integration
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -134,7 +132,6 @@ collections:
     label_singular: Mobile page
     folder: integration-guide/mobile
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -148,7 +145,6 @@ collections:
     label_singular: iOS page
     folder: integration-guide/ios
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -162,7 +158,6 @@ collections:
     label_singular: Android page
     folder: integration-guide/android
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -176,7 +171,6 @@ collections:
     label_singular: Shopify page
     folder: integration-guide/shopify
     create: true
-    summary: '{{title}}'
     extension: md
     format: frontmatter
     fields:
@@ -190,7 +184,32 @@ collections:
     label_singular: Advanced partner page
     folder: integration-guide/partner-integration/advanced
     create: true
-    summary: '{{title}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string, required: false }
+      - { label: Description, name: description, widget: string, required: false, hint: "Shown in Google results and link/social previews — not on the page itself. ~150 characters." }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }
+
+  # ─── For Advertisers (advertisers/) ─────────────────────────────────────────
+  - name: advertisers
+    label: For Advertisers
+    label_singular: Advertiser page
+    folder: advertisers
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string, required: false }
+      - { label: Description, name: description, widget: string, required: false, hint: "Shown in Google results and link/social previews — not on the page itself. ~150 characters." }
+      - { label: Body, name: body, widget: markdown, modes: [raw] }
+
+  # ─── Suppression Lists (advertisers/suppression-lists/) ─────────────────────
+  - name: advertisers-suppression-lists
+    label: "For Advertisers: Suppression Lists"
+    label_singular: Suppression Lists page
+    folder: advertisers/suppression-lists
+    create: true
     extension: md
     format: frontmatter
     fields:

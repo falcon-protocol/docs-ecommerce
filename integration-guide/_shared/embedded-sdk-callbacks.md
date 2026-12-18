@@ -39,10 +39,10 @@ To simply render the ad, you don't need any of this — the standard `FalconAds.
 
 ## Callback reference
 
-| Callback  | Fires when                                              | Payload                                                          |
+| Callback  | Fires when                                              | Payload                                                         |
 | --------- | ------------------------------------------------------- | --------------------------------------------------------------- |
 | `onShow`  | Offer rendered (impression), once per offer             | `{ index, offer }`                                              |
-| `onView`  | Offer viewable (IAB/MRC: ≥50% for ≥1s), once per offer  | `{ index, offer, viewedAt, timeToView, viewabilityMethod }`    |
+| `onView`  | Offer viewable (IAB/MRC: ≥50% for ≥1s), once per offer  | `{ index, offer, viewedAt, timeToView, viewabilityMethod }`     |
 | `onClick` | Visitor clicks an offer                                 | `{ index, offer }`                                              |
 | `onClose` | Ad unit closed                                          | `{ offer, closeType }`                                          |
 | `onReady` | Ready state changes                                     | `boolean`                                                       |

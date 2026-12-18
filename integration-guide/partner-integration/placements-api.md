@@ -10,17 +10,17 @@ Placements represent specific ad unit locations where promotional offers are dis
 
 ### Base Endpoint
 
-```
+```text
 https://pr-api.falconlabs.us/api/placements
 ```
 
 **Note:** The endpoint is `/api/placements` (plural), not `/api/placement` (singular).
 
-### **Authentication**
+### Authentication
 
 All Placement API endpoints require **PUBLISHER Token Authentication**.
 
-```
+```text
 Authorization: Bearer <PUBLISHER_TOKEN>
 ```
 
@@ -28,17 +28,17 @@ Authorization: Bearer <PUBLISHER_TOKEN>
 
 Creates a new placement (ad unit).
 
-> Default behavior — test mode: Newly created placements default to **test mode** (`isLiveMode: false`). In test mode the OData endpoint returns non-production mock offers — they are **not** real offers from the Falcon network and will not generate revenue or attribution. This is the expected default on the staging environment and for initial UA / test stores you spin up in production while validating an integration. When you create real publishers in production that should serve actual offers, you must explicitly pass `isLiveMode: true` on the create request (or flip the flag later via the Update Placement endpoint).
+> Default behavior — live: Newly created placements default to **live** (`isLiveMode: true`) and serve real offers from the Falcon network. To create a test placement, for example for a UA / test store while you validate an integration, pass `isLiveMode: false` on the create request (or flip the flag later via the Update Placement endpoint). In test mode the OData endpoint returns non-production mock offers — they are **not** real offers from the Falcon network and will not generate revenue or attribution.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 POST /api/placements
 ```
 
 **Authentication:** PUBLISHER Token
 
-### Request Body
+#### Request Body
 
 ```json
 {
@@ -65,19 +65,23 @@ POST /api/placements
 - `shopifyUrl`: Optional, valid URL or domain
 - `pageType`: Optional, must be valid PageType enum value
   - Valid values: `THANK_YOU_PAGE`, `ORDER_PAGE`
-- `isLiveMode`: Optional, boolean (defaults to `false`)
-  - `false` (default): Placement is in **test mode** — OData returns non-production mock/test ads. Expected for staging and for initial UA/test stores in production.
-  - `true`: Placement serves **real offers** from the Falcon network. Required for any real publisher in production that should generate impressions, clicks, and revenue.
-- `template`: Optional, integer between 1 and 21
+- `surfaceType`: Optional, must be valid SurfaceType enum value
+  - Valid values: `CONFIRMATION`, `STATUS`, `INFLOW`, `STANDALONE`
+  - Defaults from `pageType`: `THANK_YOU_PAGE` gives `CONFIRMATION`, `ORDER_PAGE` gives `STATUS`
+- `userInitiated`: Optional, boolean (defaults to `false`). Set `true` when the shopper opens the unit themselves, for example from a link or a button.
+- `isLiveMode`: Optional, boolean (defaults to `true`)
+  - `true` (default): Placement serves **real offers** from the Falcon network and generates impressions, clicks, and revenue.
+  - `false`: Placement is in **test mode** — OData returns non-production mock/test ads. Use it for UA/test stores while you validate an integration.
+- `template`: Optional, integer template ID. Your Falcon contact tells you which template to use. For a PerkWall, use `31` (see [PerkWall: Order Email Integration](/integration-guide/perkwall-order-email-integration)).
 - `data`: Optional, custom data object for placement configuration
 
 **Validation Rules:**
 
 - **Either** `siteId` **OR** both `storeName` and `storeUrl` must be provided
 - URLs must be valid format ([https://example.com](https://example.com/)) or domain name (example.com)
-- Template must be integer between 1 and 21 if provided
+- Template must be a supported template ID if provided
 
-### Example Request (with existing site)
+#### Example Request (with existing site)
 
 ```bash
 curl -X POST https://pr-api.falconlabs.us/api/placements \
@@ -92,7 +96,7 @@ curl -X POST https://pr-api.falconlabs.us/api/placements \
   }'
 ```
 
-### **Example Request (with new store):**
+#### Example Request (with new store)
 
 ```bash
 curl -X POST https://pr-api.falconlabs.us/api/placements \
@@ -109,33 +113,28 @@ curl -X POST https://pr-api.falconlabs.us/api/placements \
   }'
 ```
 
-### Success Response (201 Created)
+#### Success Response (201 Created)
+
+The create response contains only `id` and `name`. To read the full placement (site, type, mode, timestamps), call `GET /api/placements/:id` afterwards.
 
 ```json
 {
   "success": true,
   "data": {
     "id": "cm0j1k2l3m4n5o6p7q8r9s0t",
-    "name": "Thank You Page Placement",
-    "site": {
-      "id": "cm2a3b4c5d6e7f8g9h0i1j2k",
-      "name": "My Store"
-    },
-    "type": "THANK_YOU_PAGE",
-    "pageTarget": "BLOCK",
-    "isLiveMode": false,
-    "createdAt": "2024-01-15T10:40:00.000Z",
-    "updatedAt": "2024-01-15T10:40:00.000Z"
+    "name": "Thank You Page Placement"
   },
   "message": "Placement created successfully"
 }
 ```
 
+> **Idempotent retries:** If a matching placement already exists, the API responds with **200 OK** and `"message": "Placement already exists"` instead of **201 Created**. The `data` payload (`id`, `name`) is the same in both cases.
+
 **Key Response Fields:**
 
 - `id`: Placement ID to use in OData requests and SDK initialization
 
-### Error Responses
+#### Error Responses
 
 **400 Bad Request - Validation Error:**
 
@@ -180,7 +179,7 @@ curl -X POST https://pr-api.falconlabs.us/api/placements \
 {
   "error": "Request validation failed",
   "code": "VALIDATION_FAILED",
-  "details": ["template: Template must be an integer between 1 and 21"],
+  "details": ["template: Template must be an integer between 1 and 34"],
   "timestamp": "2024-01-15T10:30:00.000Z"
 }
 ```
@@ -203,28 +202,28 @@ curl -X POST https://pr-api.falconlabs.us/api/placements \
 
 Retrieves a single placement by ID.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 GET /api/placements/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4n \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -241,8 +240,7 @@ curl -X GET https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4
     "isLiveMode": false,
     "createdAt": "2024-01-15T10:40:00.000Z",
     "updatedAt": "2024-01-15T10:40:00.000Z"
-  },
-  "message": "Placement created successfully"
+  }
 }
 ```
 
@@ -250,21 +248,21 @@ curl -X GET https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4
 
 Retrieves all placements for a publisher or site.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 GET /api/placements
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Query Parameters
+#### Query Parameters
 
 - `siteId` (string): Filter by specific site
 - `skip` (number, default: 0): Number of records to skip
@@ -272,14 +270,14 @@ Authorization: Bearer PUBLISHER_PRIVATE_KEY
 - `pageType` (string): Filter by page type (`THANK_YOU_PAGE`, `ORDER_PAGE`)
 - `isLiveMode` (boolean): Filter by mode (`true` or `false`)
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X GET "https://pr-api.falconlabs.us/api/placements?siteId=clx3c4d5e6f7g8h9i0j1k2l3m&isLiveMode=false&skip=0&take=50" \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -325,21 +323,21 @@ curl -X GET "https://pr-api.falconlabs.us/api/placements?siteId=clx3c4d5e6f7g8h9
 
 Updates an existing placement’s configuration.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 PUT /api/placements/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Request Body
+#### Request Body
 
 All fields are optional:
 
@@ -355,7 +353,7 @@ All fields are optional:
 }
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X PUT https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4n \
@@ -366,7 +364,7 @@ curl -X PUT https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4
   }'
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {
@@ -385,28 +383,28 @@ curl -X PUT https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4
 
 Deletes a placement.
 
-### Endpoint
+#### Endpoint
 
-```
+```text
 DELETE /api/placements/:id
 ```
 
-### Authentication
+#### Authentication
 
 Use the publisher’s **Private Key**:
 
-```
+```text
 Authorization: Bearer PUBLISHER_PRIVATE_KEY
 ```
 
-### Example Request
+#### Example Request
 
 ```bash
 curl -X DELETE https://pr-api.falconlabs.us/api/placements/clx4d5e6f7g8h9i0j1k2l3m4n \
   -H "Authorization: Bearer priv_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
 ```
 
-### Success Response (200 OK)
+#### Success Response (200 OK)
 
 ```json
 {

@@ -31,12 +31,20 @@
               "link": "/integration-guide/embedded"
             },
             {
+              "text": "General",
+              "link": "/integration-guide/general"
+            },
+            {
               "text": "Unified",
               "link": "/integration-guide/unified"
             },
             {
               "text": "Google Ad Manager",
               "link": "/integration-guide/gam"
+            },
+            {
+              "text": "Google Tag Manager",
+              "link": "/integration-guide/gtm"
             }
           ]
         },
@@ -46,7 +54,18 @@
           "items": [
             {
               "text": "Step by step",
-              "link": "/integration-guide/shopify/shopify-step-by-step"
+              "link": "/integration-guide/shopify/shopify-onboarding"
+            },
+            {
+              "text": "Advanced",
+              "link": "",
+              "collapsed": true,
+              "items": [
+                {
+                  "text": "Data collection",
+                  "link": "/integration-guide/shopify/advanced/data-collection"
+                }
+              ]
             }
           ]
         },
@@ -69,6 +88,10 @@
             {
               "text": "Android",
               "link": "/integration-guide/mobile/android"
+            },
+            {
+              "text": "React Native / Expo",
+              "link": "/integration-guide/mobile/react-native"
             },
             {
               "text": "iOS Native SDK",
@@ -124,12 +147,28 @@
             {
               "text": "Impression API",
               "link": "/integration-guide/publisher-integration/impression-api"
+            },
+            {
+              "text": "Advanced",
+              "collapsed": true,
+              "items": [
+                {
+                  "text": "Custom Attributes",
+                  "link": "/integration-guide/publisher-integration/advanced/custom-attributes"
+                }
+              ]
             }
           ]
         },
         {
           "text": "Webview Placement",
           "link": "/integration-guide/partner-rewards-integration-hosted-webview-placement",
+          "collapsed": false,
+          "items": []
+        },
+        {
+          "text": "Order Email Placement",
+          "link": "/integration-guide/perkwall-order-email-integration",
           "collapsed": false,
           "items": []
         },
@@ -143,8 +182,24 @@
               "link": "/integration-guide/reporting-api"
             },
             {
+              "text": "DSAR API",
+              "link": "/integration-guide/dsar-api"
+            },
+            {
               "text": "Embedded SDK Callbacks",
               "link": "/integration-guide/embedded-sdk-callbacks"
+            },
+            {
+              "text": "Embedded SDK Manual Control",
+              "link": "/integration-guide/embedded-sdk-instance"
+            },
+            {
+              "text": "Falcon Rewarded Perks",
+              "link": "/integration-guide/falcon-rewarded-perks"
+            },
+            {
+              "text": "Falcon PerkWall",
+              "link": "/integration-guide/falcon-perkwall"
             }
           ]
         },
@@ -202,12 +257,12 @@
               "link": "/integration-guide/partner-integration/reporting-api"
             },
             {
-              "text": "Shopify Ad Unit (React)",
-              "link": "/integration-guide/partner-integration/shopify-ad-unit-react"
+              "text": "Shopify Ad Unit (2.0)",
+              "link": "/integration-guide/partner-integration/shopify-ad-unit-2"
             },
             {
-              "text": "Shopify Ad Unit (Preact)",
-              "link": "/integration-guide/partner-integration/shopify-ad-unit-preact"
+              "text": "Migrating to Shopify Ad Unit 2.0",
+              "link": "/integration-guide/partner-integration/shopify-ad-unit-migration"
             },
             {
               "text": "Complete Custom Integration Example",
@@ -230,10 +285,46 @@
               "collapsed": true,
               "items": [
                 {
+                  "text": "Shopify SDK 2.0 Advanced Features",
+                  "link": "/integration-guide/partner-integration/advanced/shopify-ad-unit-2-advanced"
+                },
+                {
                   "text": "Embedded SDK Callbacks",
                   "link": "/integration-guide/partner-integration/advanced/embedded-sdk-callbacks"
+                },
+                {
+                  "text": "Embedded SDK Manual Control",
+                  "link": "/integration-guide/partner-integration/advanced/embedded-sdk-instance"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "For Advertisers",
+      "link": "/advertisers/overview",
+      "items": [
+        {
+          "text": "Overview",
+          "link": "/advertisers/overview"
+        },
+        {
+          "text": "Suppression Lists",
+          "link": "/advertisers/suppression-lists/overview",
+          "items": [
+            {
+              "text": "Overview",
+              "link": "/advertisers/suppression-lists/overview"
+            },
+            {
+              "text": "Sending Your List",
+              "link": "/advertisers/suppression-lists/delivery"
+            },
+            {
+              "text": "File Format Reference",
+              "link": "/advertisers/suppression-lists/file-format"
             }
           ]
         }

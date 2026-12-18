@@ -1,0 +1,5 @@
+[default.extend-words]
+# Google Ad Manager
+gam = "gam"
+# iOS App Store link scheme (itms-apps://)
+itms = "itms"

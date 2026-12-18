@@ -1,7 +1,3 @@
----
-title: "iOS Integration"
----
-
 # iOS Integration
 
 This page covers the native **FalconSDK** Swift package (recommended). For the
@@ -17,9 +13,11 @@ manual WebView integration see the
 
 1. In Xcode, choose **File > Add Package Dependencies…**
 2. Enter the repository URL:
-   ```
+
+   ```text
    https://github.com/falcon-protocol/falcon-ios-sdk.git
    ```
+
 3. Under **Dependency Rule**, select **Up to Next Major Version**.
 4. Add the `FalconSDK` library to your app target.
 
@@ -191,7 +189,7 @@ Override the visual appearance of a placement by passing a `FalconStyle` value.
 All fields are optional; omit a field to keep the placement's built-in default.
 
 | Field | Type | If omitted |
-|---|---|---|
+| --- | --- | --- |
 | `widgetBackgroundColor` | `UIColor?` | server default (typically `.clear`) |
 | `slotBackgroundColor` | `UIColor?` | server default (typically `.white`) |
 | `slotPadding` | `Int?` | server default |
@@ -223,7 +221,7 @@ All callbacks are dispatched on the **main thread** and are safe to use for UI
 updates.
 
 | Callback | Description |
-|---|---|
+| --- | --- |
 | `onLoad` | Called once when the placement has rendered content. |
 | `onUnload` | Called when the placement is removed from the UI. |
 | `onError` | Called with a `FalconError` when the placement cannot be shown. |
@@ -255,7 +253,7 @@ Falcon.execute(
 ### Errors
 
 | Case | Meaning |
-|---|---|
+| --- | --- |
 | `FalconError.initNotCalled` | `Falcon.execute` was called before `Falcon.initSdk`. |
 | `FalconError.placementLoadError` | The placement failed to load from the Falcon backend. |
 
@@ -279,7 +277,7 @@ Falcon.events(layoutId: "APP_NATIVE_ESSENTIAL_0.1") { event in
 ```
 
 | Event | Description |
-|---|---|
+| --- | --- |
 | `.placementInteractive` | More than 50% of the placement has been visible on screen for at least 1 second. Fired at most once per `execute` call. |
 | `.placementCompleted` | The placement was engaged with and removed from the UI. |
 | `.placementFailure(Error)` | The placement failed to load. |
@@ -347,7 +345,7 @@ Pass a `FalconConfig` to `Falcon.initSdk(apiKey:config:)` to override defaults.
 Your account manager will provide the values specific to your integration.
 
 | Property | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `baseURL` | `URL` | `https://pr.falconlabs.us` | Base URL of the Falcon web frontend. Keep the default unless your account manager tells you otherwise. |
 | `placementMapping` | `[String: String]` | `[:]` | Maps the `layout_id` / `view` values in your attributes dictionary to Falcon placement identifiers. |
 | `diagnosticBeaconsEnabled` | `Bool` | `true` | When `true`, the SDK POSTs PII-free error beacons on placement failure (see [Diagnostics](#diagnostics)). |
@@ -379,7 +377,7 @@ no extra setup is required.
 **What the manifest declares:**
 
 | Declaration | Value |
-|---|---|
+| --- | --- |
 | Tracking (`NSPrivacyTracking`) | `false`. FalconSDK does not link user data from your app with data from other companies' apps or websites, and does not share data with data brokers. |
 | Collected data | Email address, name, and purchase history — **only if your app passes them** as attributes to `Falcon.execute`. Each is declared as linked to the user's identity, **not** used for tracking, with the purpose "third-party advertising" (displaying promotional offers). |
 | Diagnostic data | Other diagnostic data (not linked to the user's identity, not used for tracking, purpose "app functionality") — covers the SDK's PII-free error beacons, see [Diagnostics](#diagnostics). |
@@ -423,7 +421,7 @@ Falcon.diagnosticsDelegate = MyDiagnosticsHandler()
 `FalconDiagnosticCode` cases:
 
 | Code | When |
-|---|---|
+| --- | --- |
 | `initNotCalled` | `execute` called before `initSdk` |
 | `attributeMappingFailed` | attributes did not resolve to a placement |
 | `urlConstructionFailed` | the webview URL could not be built |

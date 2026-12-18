@@ -19,7 +19,7 @@ PLATFORM_TOKEN="plat_1234567890abcdef1234567890abcdef"
 # Step 1: Create Publisher
 echo "Step 1: Creating publisher..."
 PUBLISHER_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/v1/publishers" \
-  -H "Authorization: Bearer${PLATFORM_TOKEN}" \
+  -H "Authorization: Bearer ${PLATFORM_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "My Fashion Store",
@@ -32,14 +32,14 @@ PUBLISHER_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/v1/publishers" \
 PUBLIC_KEY=$(echo $PUBLISHER_RESPONSE | jq -r '.data.publicKeys[0]')
 PRIVATE_KEY=$(echo $PUBLISHER_RESPONSE | jq -r '.data.privateKeys[0].bearer')
 
-echo "Public Key:$PUBLIC_KEY"
-echo "Private Key:$PRIVATE_KEY"
+echo "Public Key: $PUBLIC_KEY"
+echo "Private Key: $PRIVATE_KEY"
 
 # Step 2: Create Site
 echo ""
 echo "Step 2: Creating site..."
 SITE_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/site" \
-  -H "Authorization: Bearer${PRIVATE_KEY}" \
+  -H "Authorization: Bearer ${PRIVATE_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "My Fashion Store",
@@ -48,13 +48,13 @@ SITE_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/site" \
   }')
 
 SITE_ID=$(echo $SITE_RESPONSE | jq -r '.data.id')
-echo "Site ID:$SITE_ID"
+echo "Site ID: $SITE_ID"
 
 # Step 3: Create Placement (defaults to test mode)
 echo ""
 echo "Step 3: Creating placement..."
 PLACEMENT_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/placements" \
-  -H "Authorization: Bearer${PRIVATE_KEY}" \
+  -H "Authorization: Bearer ${PRIVATE_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Thank You Page Ad",
@@ -64,24 +64,37 @@ PLACEMENT_RESPONSE=$(curl -s -X POST "${BASE_URL}/api/placements" \
   }')
 
 PLACEMENT_ID=$(echo $PLACEMENT_RESPONSE | jq -r '.data.id')
-echo "Placement ID:$PLACEMENT_ID"
+echo "Placement ID: $PLACEMENT_ID"
 ```
 
 > Test mode reminder: Step 3 omits `isLiveMode` (defaulting to `false`), which puts the placement in **test mode** — OData will return mock offers, not real ones from the network. Production publishers that should serve real offers must pass `isLiveMode: true`. See the [Placements API](./placements-api) for details.
 
 ### 2. Fetch offers via OData
 
+`POST` is the recommended way to call OData — PII and order data travel in the JSON body instead of the URL. Because this call is server-side, it sets a browser-style `User-Agent` (via `at.userAgent`); without one, bot detection returns a silent `204`. See [Sending Requests Over POST](./odata-api#sending-requests-over-post).
+
 ```bash
 echo ""
 echo "Step 4: Fetching offers..."
-curl -s -X GET "${BASE_URL}/api/odata?placementId=${PLACEMENT_ID}&sessionId=test_session_123&count=4&at.hashedEmail=SHA256_HEX_OF_EMAIL_LOWERCASE&at.orderid=ORDER-12345&at.category=Apparel&at.subcategory=Shoes&at.clientIp=203.0.113.42&at.userAgent=Mozilla%2F5.0" \
-  -H "Authorization: Bearer${PUBLIC_KEY}" | jq '.'
+curl -s -X POST "${BASE_URL}/api/odata?placementId=${PLACEMENT_ID}&sessionId=test_session_123" \
+  -H "Authorization: Bearer ${PUBLIC_KEY}" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" \
+  -d '{
+        "count": "4",
+        "at.hashedEmail": "SHA256_HEX_OF_EMAIL_LOWERCASE",
+        "at.orderid": "ORDER-12345",
+        "at.category": "Apparel",
+        "at.subcategory": "Shoes",
+        "at.clientIp": "203.0.113.42",
+        "at.userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      }' | jq '.'
 
 echo ""
 echo "Integration complete!"
-echo "Public Key:$PUBLIC_KEY"
-echo "Private Key:$PRIVATE_KEY"
-echo "Placement ID:$PLACEMENT_ID"
+echo "Public Key: $PUBLIC_KEY"
+echo "Private Key: $PRIVATE_KEY"
+echo "Placement ID: $PLACEMENT_ID"
 ```
 
 Each offer in the response includes three URLs you'll wire up in the next step:

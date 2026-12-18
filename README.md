@@ -3,14 +3,21 @@
 This is a vitepress project
 
 ## Installing vitepress
-```
+
+```text
 npm i vitepress
 ```
 
 ## Local development server
-```
+
+```text
 npm run docs:dev
 ```
+
+## Writing a page
+
+- The page title comes from its first `#` heading, so do not add `title` to the frontmatter. Use `title` only on a page with no `#` heading.
+- Every pull request runs markdownlint and typos on the Markdown files it changes. Rule exceptions live in `.markdownlint.json`; allowed words live in `_typos.toml`.
 
 ## Content reuse (`_shared/` partials)
 
@@ -27,7 +34,7 @@ The `_shared/` directory is excluded from the build via `srcExclude: ["**/_share
 ### Current partials and their consumers
 
 | Partial | Consumed by |
-|---|---|
+| --- | --- |
 | `_shared/odata-api.md` | `publisher-integration/odata-api.md`, `partner-integration/odata-api.md` |
 | `_shared/click-api.md` | `publisher-integration/click-api.md`, `partner-integration/click-api.md` |
 | `_shared/impression-api.md` | `publisher-integration/impression-api.md`, `partner-integration/impression-api.md` |

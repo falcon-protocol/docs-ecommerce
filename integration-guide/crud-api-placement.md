@@ -1,7 +1,3 @@
----
-title: "Placement API Documentation"
----
-
 # Placement API Documentation
 
 **Base URL**: `/api/placements`
@@ -46,7 +42,7 @@ All API responses follow this format:
 
 **GET** `/api/placements`
 
-Retrieves paginated list of placements for the authenticated publisher.
+Retrieves a paginated list of placements for the authenticated publisher.
 
 **Authentication**: API Token Authentication
 
@@ -127,7 +123,7 @@ Creates a new placement for the authenticated publisher.
 **Validation Rules**:
 
 - **Either** `siteId` **OR** both `storeName` and `storeUrl` must be provided
-- URLs must be valid format (https://example.com) or domain name (example.com)
+- URLs must be valid format (<https://example.com>) or domain name (example.com)
 - Template must be integer between 1 and 15 if provided
 
 **Response** (201):
@@ -142,6 +138,10 @@ Creates a new placement for the authenticated publisher.
   "message": "Placement created successfully"
 }
 ```
+
+The create response contains only `id` and `name`.
+
+> **Idempotent retries:** If a matching placement already exists, the API returns **200 OK** with `"message": "Placement already exists"` instead of **201 Created**. The `data` payload (`id`, `name`) is identical in both cases.
 
 ---
 
@@ -1000,7 +1000,7 @@ curl -X POST http://localhost:4000/api/placements \
 - **Site Relationship**: Placements belong to sites (many-to-one)
 - **Publisher Relationship**: Placements are accessible through publisher ownership of sites
 - **Template System**: Placements use integer-based templates (1-15) for UI configuration
-- **Epom Integration**: Placements integrate with Epom ad network for ad serving
+- **Ad Serving**: Live placements are set up for ad serving automatically
 - **Test Mode**: `isLiveMode` determines whether placement serves live or test ads
 
 ## Special Notes
@@ -1008,5 +1008,5 @@ curl -X POST http://localhost:4000/api/placements \
 1. **Template Range**: Templates are numbered 1-15, each representing different UI configurations
 2. **Test vs Live Mode**: `isLiveMode` flag controls whether placement serves live ads or test content
 3. **Flexible Site Creation**: Placements can be created with existing sites or trigger new site creation
-4. **URL Flexibility**: Both full URLs (https://example.com) and domain names (example.com) are accepted
+4. **URL Flexibility**: Both full URLs (<https://example.com>) and domain names (example.com) are accepted
 5. **Custom Data**: The `data` field allows storing custom configuration as JSON objects

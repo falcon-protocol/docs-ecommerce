@@ -3,7 +3,7 @@ layout: blank-page
 title: Terms and Conditions
 ---
 
-## Terms and conditions:
+## Terms and conditions
 
 ### The Medium Area Laser Hair Removal Package Promotion
 

@@ -1,7 +1,3 @@
----
-title: "Forwarding Events to Analytics"
----
-
 # Forwarding Events to Analytics
 
 Map the Falcon Android SDK's callbacks and events to your product-analytics
@@ -48,7 +44,7 @@ Falcon.events(layoutId) { event ->
 ## Callbacks (per `Falcon.execute` call)
 
 | SDK hook | When it fires | Suggested event | Suggested properties |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `onShouldShowLoadingIndicator` | Immediately when `execute` begins, before any network activity | `falcon_placement_requested` | `layout_id`, `view`, `sandbox` |
 | `onLoad` | Once, when the placement has rendered content (the web layer signals loaded, or reports a height above 0) | `falcon_placement_loaded` | `layout_id`, `view`, `sandbox` |
 | `onShouldHideLoadingIndicator` | Once, when the placement settles: loaded, no offers to show (no-fill), or failed | `falcon_placement_settled` (optional) | `layout_id`, `view`. Tip: "settled without loaded" = no-fill, since no-fill fires neither `onLoad` nor `onError` |
@@ -58,7 +54,7 @@ Falcon.events(layoutId) { event ->
 ## Events (per `layout_id`, via `Falcon.events`)
 
 | SDK event | When it fires | Suggested event | Suggested properties |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `PlacementInteractive` | More than 50% of the placement has been visible for at least 1 second. At most once per `execute` | `falcon_placement_viewable` | `layout_id` |
 | `PlacementCompleted` | The user engaged with the placement and it was removed from the UI (fires together with `onUnload`) | `falcon_placement_completed` | `layout_id` |
 | `PlacementFailure` | The placement failed to load; carries the error (fires together with `onError`) | `falcon_placement_failed` | `layout_id`, `error` (string) |

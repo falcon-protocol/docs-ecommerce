@@ -1,7 +1,3 @@
----
-title: "Android Integration"
----
-
 # Android Integration
 
 Display Falcon Perks in your Android app using `WebView`. No native SDK download required.
@@ -78,10 +74,11 @@ class PerksActivity : AppCompatActivity() {
 
     fun loadPerks(apiKey: String, placementId: String) {
         val sessionId = UUID.randomUUID().toString()
-        val url = "https://promo.falconlabs.us/ui/webview" +
+        val url = "https://pr.falconlabs.us/ui/webview" +
             "?placement=$placementId" +
             "&apiKey=$apiKey" +
-            "&sessionId=$sessionId"
+            "&sessionId=$sessionId" +
+            "&sdkVariant=webSDKApp"
 
         webView.loadUrl(url)
     }
@@ -132,10 +129,11 @@ Pass user and order attributes to improve offer targeting. Use `Uri.Builder` to 
 ```kotlin
 fun loadPerks(apiKey: String, placementId: String, email: String? = null, firstName: String? = null, orderId: String? = null) {
     val sessionId = UUID.randomUUID().toString()
-    val uri = Uri.parse("https://promo.falconlabs.us/ui/webview").buildUpon()
+    val uri = Uri.parse("https://pr.falconlabs.us/ui/webview").buildUpon()
         .appendQueryParameter("placement", placementId)
         .appendQueryParameter("apiKey", apiKey)
         .appendQueryParameter("sessionId", sessionId)
+        .appendQueryParameter("sdkVariant", "webSDKApp")
         .apply {
             email?.let { appendQueryParameter("at.email", it) }
             firstName?.let { appendQueryParameter("at.firstname", it) }
@@ -216,10 +214,11 @@ class FalconPerksActivity : AppCompatActivity() {
 
         // Build URL with attributes
         val sessionId = UUID.randomUUID().toString()
-        val uri = Uri.parse("https://promo.falconlabs.us/ui/webview").buildUpon()
+        val uri = Uri.parse("https://pr.falconlabs.us/ui/webview").buildUpon()
             .appendQueryParameter("placement", placementId)
             .appendQueryParameter("apiKey", apiKey)
             .appendQueryParameter("sessionId", sessionId)
+            .appendQueryParameter("sdkVariant", "webSDKApp")
             .apply {
                 email?.let { appendQueryParameter("at.email", it) }
                 firstName?.let { appendQueryParameter("at.firstname", it) }
@@ -291,8 +290,8 @@ If you're using Compose, wrap the WebView in an `AndroidView`:
 fun FalconPerksWebView(apiKey: String, placementId: String) {
     val context = LocalContext.current
     val sessionId = remember { UUID.randomUUID().toString() }
-    val url = "https://promo.falconlabs.us/ui/webview" +
-        "?placement=$placementId&apiKey=$apiKey&sessionId=$sessionId"
+    val url = "https://pr.falconlabs.us/ui/webview" +
+        "?placement=$placementId&apiKey=$apiKey&sessionId=$sessionId&sdkVariant=webSDKApp"
 
     AndroidView(
         factory = { ctx ->

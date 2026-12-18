@@ -1,29 +1,26 @@
----
-title: "Mobile Integration"
----
-
 # Mobile Integration
 
-Falcon Perks can be displayed in native iOS and Android apps using a **WebView**. Your app loads a Falcon-hosted page inside a WebView, and communication between the WebView and your native code happens through a JavaScript bridge.
+Falcon Perks can be displayed in iOS, Android and React Native apps using a **WebView**. Your app loads a Falcon-hosted page inside a WebView, and communication between the WebView and your native code happens through a JavaScript bridge.
 
 ## How it works
 
-1. Your app opens a `WKWebView` (iOS) or `WebView` (Android) pointing to the Falcon WebView URL
+1. Your app opens a `WKWebView` (iOS), `WebView` (Android) or `react-native-webview` `WebView` (React Native) pointing to the Falcon WebView URL
 2. The Falcon UI loads and displays perks inside the WebView
 3. User interactions (clicks, closes) are sent from the WebView to your native app via a JavaScript bridge
 4. Your native code handles these events (e.g., opening click URLs in the system browser)
 
 ## WebView URL
 
-```
-https://promo.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID
+```text
+https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID&sdkVariant=webSDKApp
 ```
 
 | Parameter | Required | Description |
-|-----------|----------|-------------|
+| --- | --- | --- |
 | `placement` | Yes | Your placement ID |
 | `apiKey` | Yes | Your Falcon API key |
 | `sessionId` | Yes | A unique session identifier (e.g., UUID). Generate a new one per session. |
+| `sdkVariant` | Yes | Always `webSDKApp`, spelled exactly like that (it is case-sensitive). It tells Falcon the page was opened by an app, so your traffic is reported as app traffic. If you use the Falcon iOS or Android SDK instead of your own WebView, leave it out: the SDK sets its own value. |
 
 ## Bridge Protocol
 
@@ -31,6 +28,7 @@ The WebView communicates with your native app by sending JSON messages through p
 
 - **iOS**: `window.webkit.messageHandlers.iosNativeListener.postMessage(message)`
 - **Android**: `window.Android.postMessage(JSON.stringify(message))`
+- **React Native**: `window.ReactNativeWebView.postMessage(JSON.stringify(message))`, received in the `WebView`'s `onMessage`
 
 ### Message format
 
@@ -47,7 +45,7 @@ All messages follow this structure:
 ### Events
 
 | Event | Description | Data |
-|-------|-------------|------|
+| --- | --- | --- |
 | `click` | User clicked a perk offer | `{ "index": 0, "clickUrl": "https://..." }` |
 | `close` | User closed the perks view | `{ "index": 0, "closeType": "..." }` |
 
@@ -57,12 +55,12 @@ When you receive a `click` event, open the `clickUrl` in the system browser or a
 
 You can pass user and order attributes to improve offer targeting and personalization. Attributes are passed as `at.*` query parameters on the WebView URL:
 
-```
-https://promo.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID&at.email=user@example.com&at.firstname=John&at.country=US&at.orderId=ORD-123&at.amount=99.99
+```text
+https://pr.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&sessionId=SESSION_ID&sdkVariant=webSDKApp&at.email=user@example.com&at.firstname=John&at.country=US&at.orderId=ORD-123&at.amount=99.99
 ```
 
 | Parameter | Description |
-|-----------|-------------|
+| --- | --- |
 | `at.email` | Customer email |
 | `at.firstname` | First name |
 | `at.lastname` | Last name |
@@ -78,9 +76,10 @@ https://promo.falconlabs.us/ui/webview?placement=PLACEMENT_ID&apiKey=API_KEY&ses
 | `at.mobile` | Phone number |
 | `at.billingaddress1` | Billing address line 1 |
 | `at.billingaddress2` | Billing address line 2 |
+| `at.theme` | Colour scheme of your screen: `dark` renders the dark palette, anything else the default light one |
 | `at.age` | Customer age |
 | `at.gender` | Customer gender |
-| `at.cartItems` | Cart items (JSON string) |
+| `at.lineItems` | Cart or order line items as a JSON string (URL-encoded) |
 | `at.clientIp` | Client IP address (overrides auto-detected IP) |
 | `at.userAgent` | Client user agent string (overrides auto-detected UA) |
 
@@ -101,13 +100,15 @@ Understanding the full lifecycle of events helps you integrate correctly:
 
 - [iOS Integration](/integration-guide/mobile/ios) - Swift + WKWebView
 - [Android Integration](/integration-guide/mobile/android) - Kotlin + WebView
+- [React Native / Expo Integration](/integration-guide/mobile/react-native) - react-native-webview
 
 ## Requirements
 
 | Platform | Minimum Version |
-|----------|----------------|
+| --- | --- |
 | iOS | 15.0+ |
 | Android | API 24 (Android 7.0)+ |
+| React Native / Expo | `react-native-webview` (see the [React Native guide](/integration-guide/mobile/react-native#requirements)) |
 
 ## Credentials
 
