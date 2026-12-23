@@ -165,8 +165,11 @@ interface FalconAdsConfig {
   containerId: string; // HTML element ID for the container (required)
   placementId: string; // Your placement ID from Falcon (required)
   attributes?: object; // Order/customer data (optional)
+  sdkVariant?: string; // "webSDKApp" only inside an app's WebView (optional)
 }
 ```
+
+`sdkVariant`: Leave it out on a website. If your app loads this script inside its own WebView, pass `sdkVariant: "webSDKApp"` (exact spelling, it is case-sensitive) so the traffic is reported as app traffic. Without it, the SDK reports website traffic.
 
 **Example:**
 

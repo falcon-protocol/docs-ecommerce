@@ -42,13 +42,14 @@ Falcon hosts PerkWall as a full page. Load it the same way as any hosted placeme
 Everything in that guide applies here, including:
 
 - passing a fresh `sessionId` each time the page opens
-- opening offers in a native in-app browser with `nativeClick=1` (recommended)
+- `sdkVariant=webSDKApp` when an app opens the page, `sdkVariant=webSDK` when a website opens it (from an email link, use the [Order Email](/integration-guide/perkwall-order-email-integration) guide)
+- handing offer clicks to your app with `nativeClick=1` (recommended)
 - handing app-install links (`market://`, `itms-apps://`) to the OS
 - the optional in-unit close control (`hostClose`)
 
 > **Keep users in your app:** Open PerkWall in an in-app webview rather than the system browser. Users stay inside your app, and they come back when they close it. Offers opened from a webview have performed significantly better than offers opened in an external browser.
 
-**Back link:** When the page is opened from another page, it shows a back link in the header. When it's opened in a fresh tab or webview, with nowhere to go back to, the link stays hidden.
+**Back link:** When the page is opened from another page, it shows a back link in the header. When it's opened in a fresh tab or webview, with nowhere to go back to, the link stays hidden. If you turn on `hostClose`, the back link also shows, and tapping it sends the same `close` message as the close control.
 
 ### Option 2: Embedded on your page
 

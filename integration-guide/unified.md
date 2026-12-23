@@ -80,8 +80,11 @@ FalconUnifiedAds.init({
   containerId: string;  // Required — must exist in DOM before calling init()
   placementId: string;  // Required
   attributes?: object;  // Optional — see Overlay or Embedded guides for full reference
+  sdkVariant?: string;  // Optional — "webSDKApp" only inside an app's WebView
 });
 ```
+
+`sdkVariant`: Leave it out on a website. If your app loads this script inside its own WebView, pass `sdkVariant: "webSDKApp"` (exact spelling, it is case-sensitive) so the traffic is reported as app traffic. Without it, the SDK reports website traffic.
 
 The method is fire-and-forget (`Promise<void>`). All errors are caught internally and logged to the console — it will never break your page.
 
