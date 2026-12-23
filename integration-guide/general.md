@@ -176,6 +176,7 @@ FalconGeneralSDK.init({
   placementId: string;  // Required
   attributes?: object;  // Optional — see Overlay or Embedded guides for full reference
   sessionId?: string;   // Optional — supply your own to keep one session across pages
+  sdkVariant?: string;  // Optional — "webSDKApp" only inside an app's WebView, see sdkVariant
   isPreview?: boolean;  // Optional — preview generate-and-pin
   hasPreview?: boolean; // Optional — replay an offer fetched earlier, see Fetch First, Render Later
   onShow?: (data: { index: number; offer: unknown }) => void;
@@ -217,6 +218,10 @@ Optional. Loads the ad frame ahead of `init()`, see [Preload for Slow Connection
 Supply your own session id to keep one session across a funnel that spans pages, such as an email, a landing page and a thank-you page. Omit it and the SDK generates one per `init()` call.
 
 It is also required for [Fetch First, Render Later](#fetch-first-render-later), where the render call must reuse the `sessionId` from the fetch.
+
+### `sdkVariant`
+
+Leave it out on a website. If your app loads this script inside its own WebView, pass `sdkVariant: "webSDKApp"` (exact spelling, it is case-sensitive) so the traffic is reported as app traffic. Without it, the SDK reports website traffic.
 
 ## TypeScript
 

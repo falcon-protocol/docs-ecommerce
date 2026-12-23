@@ -332,6 +332,17 @@ interface CustomAttributes {
 }
 ```
 
+## Inside an App's WebView
+
+Leave this out on a website. If your app loads this script inside its own WebView, pass `sdkVariant: "webSDKApp"` (exact spelling, it is case-sensitive) so the traffic is reported as app traffic. Without it, the SDK reports website traffic.
+
+```jsx
+const perks = FalconSDK.createPerksInstance("YOUR_PLACEMENT_ID", {
+  attributes: { orderId: "ORDER-123" },
+  sdkVariant: "webSDKApp",
+});
+```
+
 ## Show Options
 
 Customize the modal header when calling `show()`:

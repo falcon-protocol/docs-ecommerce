@@ -41,7 +41,7 @@ Send your Falcon contact the placement ID before your first send, and we'll conf
 Add this link to your order confirmation or tracking email, for example on a button:
 
 ```text
-https://pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicApiKey=YOUR_PUBLIC_API_KEY&sessionId=ORDER_ID
+https://pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicApiKey=YOUR_PUBLIC_API_KEY&sessionId=ORDER_ID&sdkVariant=webSDK
 ```
 
 | Parameter | Required | Description |
@@ -49,13 +49,14 @@ https://pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicAp
 | `placementId` | Required | The store's PerkWall placement. |
 | `publicApiKey` | Required | The store's public key. |
 | `sessionId` | Required | The order ID (letters, digits, `_` and `-` only), filled in by your email tool. Every open of the same email then counts as one session. |
+| `sdkVariant` | Required | Always `webSDK`, spelled exactly like that (it is case-sensitive). It tells Falcon the page was opened from an email, not an app. |
 
 ### User data
 
 To sharpen match rate and payout, add order attributes to the link, each with an `at.` prefix. Pass at least the hashed email and the order ID. URL-encode any special characters.
 
 ```text
-.../partners-rewards?placementId=...&publicApiKey=...&sessionId=ORDER_ID&at.hashedEmail=SHA256_OF_EMAIL&at.orderId=ORDER_ID
+.../partners-rewards?placementId=...&publicApiKey=...&sessionId=ORDER_ID&sdkVariant=webSDK&at.hashedEmail=SHA256_OF_EMAIL&at.orderId=ORDER_ID
 ```
 
 `at.hashedEmail` is the SHA-256 (lowercase) hex of the trimmed, lowercase email. Don't put the plain email in the link.
@@ -65,7 +66,7 @@ Full list: <https://docs.falconlabs.com/integration-guide/overlay.html#custom-at
 To test before launch, use the same link on staging (staging credentials are provided separately):
 
 ```text
-https://staging-pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicApiKey=YOUR_PUBLIC_API_KEY&sessionId=ORDER_ID
+https://staging-pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicApiKey=YOUR_PUBLIC_API_KEY&sessionId=ORDER_ID&sdkVariant=webSDK
 ```
 
 ## Behavior
