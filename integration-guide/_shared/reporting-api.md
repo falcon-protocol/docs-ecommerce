@@ -94,7 +94,7 @@ An order placed on a page where the offer never rendered, or never came into vie
 
 **Effective 15 August 2026.** Reports covering dates before then use the previous definition, which counted every attributed order regardless of whether the offer was seen. Historical figures have not been restated, so a report spanning that date contains both definitions.
 
-**What changed for you.** Reported transaction counts are lower from that date, and because revenue is unaffected, revenue-per-transaction is correspondingly higher. Your revenue does not change as a result of this. The size of the shift depends on how much of your traffic saw the offer.
+**What changed for you.** Reported transaction counts are lower from that date. The size of the shift depends on how much of your traffic saw the offer.
 
 If your transaction counts dropped further than you expected, the usual cause is impressions not being reported — see [Making sure your impressions are counted](#making-sure-your-impressions-are-counted).
 
@@ -164,4 +164,4 @@ The response is a bare array of row objects:
 
 #### Click-through rate (CTR)
 
-CTR reporting is not enabled for all accounts. If your account has CTR access, each row will also include a `ctr` field (`number`) — the row's click-through rate, derived from clicks over ad impressions. If your account does not have CTR access, the field is simply omitted from the response.
+CTR reporting is not enabled for all accounts. If your account has CTR access, each row will also include a `ctr` field (`number`) — the row's click-through rate, derived from clicks over ad impressions. It counts every recorded impression, including Web SDK impressions that did not meet the viewed standard, so its basis differs from `transactions`. If your account does not have CTR access, the field is simply omitted from the response.
