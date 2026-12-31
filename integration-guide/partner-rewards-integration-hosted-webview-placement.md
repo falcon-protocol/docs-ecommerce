@@ -37,18 +37,115 @@ https://pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicAp
 To sharpen match rate and payout, add user or order attributes to the URL, each with an `at.` prefix. Pass at least the user ID and country. URL-encode any special characters.
 
 ```text
-.../partners-rewards?placementId=...&publicApiKey=...&sessionId=...&sdkVariant=webSDKApp&at.country=US&at.email=user%40example.com
+.../partners-rewards?placementId=...&publicApiKey=...&sessionId=...&sdkVariant=webSDKApp&at.country=US&at.language=en
 ```
 
 Full list: <https://docs.falconlabs.com/integration-guide/overlay.html#custom-attributes>
 
 That page documents the Web SDK, which takes the same attributes as an object. Same names and formats: read the table, then prefix each one with `at.`
 
+::: warning Keep personal data out of the URL
+Do not add personal data to this URL, such as a name, email, phone number or street address. A URL can end up in access logs, browser history and third-party tools, and anyone who gets the link can read it.
+
+To send personal data, use one of the two ways in [Sending personal data](#sending-personal-data).
+:::
+
 To test before launch, use the same URL on staging (staging credentials are provided separately):
 
 ```text
 https://staging-pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicApiKey=YOUR_PUBLIC_API_KEY&sessionId=SESSION_ID&sdkVariant=webSDKApp
 ```
+
+### Sending personal data
+
+There are two ways to send personal data without putting it in the URL:
+
+- **Native SDK (easier).** Our SDK for [iOS](/integration-guide/ios/integration) or [Android](/integration-guide/android), version 1.4.0 or later, does all of this for you. Ask your account manager which SDK placement replaces this webview.
+- **Your own webview.** Your app sends the attributes to the page over the bridge, as described here.
+
+With your own webview, it works like this:
+
+1. Your app adds `attrs=bridge` to the URL and leaves personal data out of it.
+2. The page sends your app a `ready` message and waits.
+3. Your app replies with the attributes. The page then loads the offers.
+
+```text
+https://pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicApiKey=YOUR_PUBLIC_API_KEY&sessionId=SESSION_ID&sdkVariant=webSDKApp&attrs=bridge
+```
+
+The `ready` message arrives over the same bridge as `click`. Register the handler from [step 1 below](#_1-register-the-message-handler) before you load the URL:
+
+```json
+{ "type": "event", "name": "ready", "data": null }
+```
+
+To reply, run this script in the webview:
+
+```js
+window.falconReceive({
+  type: "attributes",
+  attributes: { email: "user@example.com", firstname: "Dana", country: "US" }
+})
+```
+
+Attribute names are the same as in the full list above, without the `at.` prefix. Send every value as a string: the page ignores other types. You can still pass attributes that are not personal, such as `at.country`, in the URL. If the same attribute is in both, the reply wins.
+
+::: warning Always reply to `ready`
+With `attrs=bridge` in the URL, the page loads no offers until your app replies. If you have no attributes for a user, reply with an empty object: `attributes: {}`. Add the flag only in app versions that answer `ready`.
+:::
+
+Build the script with a JSON library, not by joining strings, so a quote in a name cannot break it. Reply only while the webview shows the Falcon page, so no other page can ask for the data. The examples do both. On staging, the host is `staging-pr.falconlabs.us`.
+
+iOS, at the top of `userContentController`, before the `click` check:
+
+```swift
+if message.name == "iosNativeListener",
+   let body = message.body as? [String: Any],
+   body["type"] as? String == "event",
+   body["name"] as? String == "ready" {
+    sendAttributes(["email": "user@example.com", "firstname": "Dana", "country": "US"])
+    return
+}
+```
+
+```swift
+func sendAttributes(_ attributes: [String: String]) {
+    guard webView.url?.host == "pr.falconlabs.us",
+          let data = try? JSONSerialization.data(
+              withJSONObject: ["type": "attributes", "attributes": attributes]
+          ),
+          let json = String(data: data, encoding: .utf8)
+    else { return }
+
+    webView.evaluateJavaScript("window.falconReceive(\(json))", completionHandler: nil)
+}
+```
+
+Android, inside `FalconBridge.postMessage`, before the `click` check:
+
+```kotlin
+if (json.optString("name") == "ready") {
+    sendAttributes(mapOf("email" to "user@example.com", "firstname" to "Dana", "country" to "US"))
+    return
+}
+```
+
+```kotlin
+private fun sendAttributes(attributes: Map<String, String>) {
+    val message = JSONObject()
+        .put("type", "attributes")
+        .put("attributes", JSONObject(attributes))
+
+    // @JavascriptInterface runs on a background thread.
+    runOnUiThread {
+        if (Uri.parse(webView.url.orEmpty()).host == "pr.falconlabs.us") {
+            webView.evaluateJavascript("window.falconReceive($message)", null)
+        }
+    }
+}
+```
+
+In React Native, run the same script with `injectJavaScript`. In Unity, run it with `EvaluateJS`.
 
 ## Behavior
 
