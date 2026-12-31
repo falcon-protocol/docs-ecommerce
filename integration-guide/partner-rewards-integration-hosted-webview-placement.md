@@ -37,12 +37,18 @@ https://pr.falconlabs.us/partners-rewards?placementId=YOUR_PLACEMENT_ID&publicAp
 To sharpen match rate and payout, add user or order attributes to the URL, each with an `at.` prefix. Pass at least the user ID and country. URL-encode any special characters.
 
 ```text
-.../partners-rewards?placementId=...&publicApiKey=...&sessionId=...&sdkVariant=webSDKApp&at.country=US&at.email=user%40example.com
+.../partners-rewards?placementId=...&publicApiKey=...&sessionId=...&sdkVariant=webSDKApp&at.country=US&at.language=en
 ```
 
 Full list: <https://docs.falconlabs.com/integration-guide/overlay.html#custom-attributes>
 
 That page documents the Web SDK, which takes the same attributes as an object. Same names and formats: read the table, then prefix each one with `at.`
+
+::: warning Keep personal data out of the URL
+Do not add personal data to this URL, such as a name, email, phone number or street address. A URL can end up in access logs, browser history and third-party tools, and anyone who gets the link can read it.
+
+If you want to send personal data, use our native SDK for [iOS](/integration-guide/ios/integration) or [Android](/integration-guide/android), version 1.4.0 or later. It passes user attributes to the page inside your app, never in the URL. Ask your account manager which SDK placement replaces this webview.
+:::
 
 To test before launch, use the same URL on staging (staging credentials are provided separately):
 
